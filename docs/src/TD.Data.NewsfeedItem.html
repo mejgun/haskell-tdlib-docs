@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><link rel="stylesheet" type="text/css" href="style.css" /><script type="text/javascript" src="highlight.js"></script></head><body><pre><span class="hs-keyword">module</span><span> </span><span class="hs-identifier">TD.Data.NewsfeedItem</span><span>
+</span><span id="line-2"></span><span>  </span><span class="hs-special">(</span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier">NewsfeedItem</span></a></span><span class="hs-special">(</span><span class="hs-glyph">..</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-3"></span><span>
+</span><span id="line-4"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">A</span></span><span>
+</span><span id="line-5"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson.Types</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">AT</span></span><span>
+</span><span id="line-6"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html"><span class="hs-identifier">TD.Lib.Internal</span></a></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">I</span></span><span>
+</span><span id="line-7"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><a href="TD.Data.Message.html"><span class="hs-identifier">TD.Data.Message</span></a></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">Message</span></span><span>
+</span><span id="line-8"></span><span>
+</span><span id="line-9"></span><span class="annot"><span class="hs-comment">-- | Describes an item in the list of recommended messages from the newsfeed</span></span><span>
+</span><span id="line-10"></span><span class="hs-keyword">data</span><span> </span><span id="NewsfeedItem"><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier hs-var">NewsfeedItem</span></a></span></span><span>
+</span><span id="line-11"></span><span>  </span><span class="hs-glyph">=</span><span> </span><span id="NewsfeedItemMessage"><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessage"><span class="hs-identifier hs-var">NewsfeedItemMessage</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ A message</span></span><span>
+</span><span id="line-12"></span><span>    </span><span class="hs-special">{</span><span> </span><span id="message"><span class="annot"><span class="annottext">NewsfeedItem -&gt; Maybe Message
+</span><a href="TD.Data.NewsfeedItem.html#message"><span class="hs-identifier hs-var hs-var">message</span></a></span></span><span>             </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><a href="TD.Data.Message.html#Message"><span class="hs-identifier hs-type">Message.Message</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ The message</span></span><span>
+</span><span id="line-13"></span><span>    </span><span class="hs-special">,</span><span> </span><span id="recommendation_rank"><span class="annot"><span class="annottext">NewsfeedItem -&gt; Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#recommendation_rank"><span class="hs-identifier hs-var hs-var">recommendation_rank</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span>             </span><span class="annot"><span class="hs-comment">-- ^ 1-based rank of the message in the list of recommended messages</span></span><span>
+</span><span id="line-14"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-15"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedItemMessageAlbum"><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessageAlbum"><span class="hs-identifier hs-var">NewsfeedItemMessageAlbum</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ An album of messages</span></span><span>
+</span><span id="line-16"></span><span>    </span><span class="hs-special">{</span><span> </span><span id="messages"><span class="annot"><span class="annottext">NewsfeedItem -&gt; Maybe [Message]
+</span><a href="TD.Data.NewsfeedItem.html#messages"><span class="hs-identifier hs-var hs-var">messages</span></a></span></span><span>                  </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="hs-special">[</span><span class="annot"><a href="TD.Data.Message.html#Message"><span class="hs-identifier hs-type">Message.Message</span></a></span><span class="hs-special">]</span><span> </span><span class="annot"><span class="hs-comment">-- ^ The messages in the album in the order of increasing message identifiers</span></span><span>
+</span><span id="line-17"></span><span>    </span><span class="hs-special">,</span><span> </span><span id="first_recommendation_rank"><span class="annot"><span class="annottext">NewsfeedItem -&gt; Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#first_recommendation_rank"><span class="hs-identifier hs-var hs-var">first_recommendation_rank</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Int</span></span><span>               </span><span class="annot"><span class="hs-comment">-- ^ 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks</span></span><span>
+</span><span id="line-18"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-19"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedItemInterestCategories"><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemInterestCategories"><span class="hs-identifier hs-var">NewsfeedItemInterestCategories</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ A block for choosing interest categories of the user. Use getNewsfeedInterestCategories to get the list of available interest categories</span></span><span>
+</span><span id="line-20"></span><span>  </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621680100587"><span id="local-6989586621680100597"><span class="annot"><span class="annottext">NewsfeedItem -&gt; NewsfeedItem -&gt; Bool
+(NewsfeedItem -&gt; NewsfeedItem -&gt; Bool)
+-&gt; (NewsfeedItem -&gt; NewsfeedItem -&gt; Bool) -&gt; Eq NewsfeedItem
+forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
+$c== :: NewsfeedItem -&gt; NewsfeedItem -&gt; Bool
+== :: NewsfeedItem -&gt; NewsfeedItem -&gt; Bool
+$c/= :: NewsfeedItem -&gt; NewsfeedItem -&gt; Bool
+/= :: NewsfeedItem -&gt; NewsfeedItem -&gt; Bool
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621680100605"><span id="local-6989586621680100618"><span id="local-6989586621680100622"><span class="annot"><span class="annottext">Int -&gt; NewsfeedItem -&gt; ShowS
+[NewsfeedItem] -&gt; ShowS
+NewsfeedItem -&gt; String
+(Int -&gt; NewsfeedItem -&gt; ShowS)
+-&gt; (NewsfeedItem -&gt; String)
+-&gt; ([NewsfeedItem] -&gt; ShowS)
+-&gt; Show NewsfeedItem
+forall a.
+(Int -&gt; a -&gt; ShowS) -&gt; (a -&gt; String) -&gt; ([a] -&gt; ShowS) -&gt; Show a
+$cshowsPrec :: Int -&gt; NewsfeedItem -&gt; ShowS
+showsPrec :: Int -&gt; NewsfeedItem -&gt; ShowS
+$cshow :: NewsfeedItem -&gt; String
+show :: NewsfeedItem -&gt; String
+$cshowList :: [NewsfeedItem] -&gt; ShowS
+showList :: [NewsfeedItem] -&gt; ShowS
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></span></span></span></span><span class="hs-special">)</span><span>
+</span><span id="line-21"></span><span>
+</span><span id="line-22"></span><span class="hs-keyword">instance</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html#ShortShow"><span class="hs-identifier hs-type">I.ShortShow</span></a></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier hs-type">NewsfeedItem</span></a></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-23"></span><span>  </span><span id="local-6989586621680100642"><span class="annot"><span class="annottext">shortShow :: NewsfeedItem -&gt; String
+</span><a href="#local-6989586621680100642"><span class="hs-identifier hs-var hs-var hs-var hs-var">shortShow</span></a></span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessage"><span class="hs-identifier hs-type">NewsfeedItemMessage</span></a></span><span>
+</span><span id="line-24"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">message :: NewsfeedItem -&gt; Maybe Message
+</span><a href="TD.Data.NewsfeedItem.html#message"><span class="hs-identifier hs-var">message</span></a></span><span>             </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680100644"><span class="annot"><span class="annottext">Maybe Message
+</span><a href="#local-6989586621680100644"><span class="hs-identifier hs-var">message_</span></a></span></span><span>
+</span><span id="line-25"></span><span>    </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">recommendation_rank :: NewsfeedItem -&gt; Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#recommendation_rank"><span class="hs-identifier hs-var">recommendation_rank</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680100645"><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100645"><span class="hs-identifier hs-var">recommendation_rank_</span></a></span></span><span>
+</span><span id="line-26"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-27"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedItemMessage&quot;</span></span><span>
+</span><span id="line-28"></span><span>        </span><span class="annot"><span class="annottext">String -&gt; ShowS
+forall a. [a] -&gt; [a] -&gt; [a]
+</span><span class="hs-operator hs-var">++</span></span><span> </span><span class="annot"><span class="annottext">[String] -&gt; String
+</span><a href="TD.Lib.Internal.html#cc"><span class="hs-identifier hs-var">I.cc</span></a></span><span>
+</span><span id="line-29"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;message&quot;</span></span><span>             </span><span class="annot"><span class="annottext">String -&gt; Maybe Message -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe Message
+</span><a href="#local-6989586621680100644"><span class="hs-identifier hs-var">message_</span></a></span><span>
+</span><span id="line-30"></span><span>        </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;recommendation_rank&quot;</span></span><span> </span><span class="annot"><span class="annottext">String -&gt; Maybe Int -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100645"><span class="hs-identifier hs-var">recommendation_rank_</span></a></span><span>
+</span><span id="line-31"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-32"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessageAlbum"><span class="hs-identifier hs-type">NewsfeedItemMessageAlbum</span></a></span><span>
+</span><span id="line-33"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">messages :: NewsfeedItem -&gt; Maybe [Message]
+</span><a href="TD.Data.NewsfeedItem.html#messages"><span class="hs-identifier hs-var">messages</span></a></span><span>                  </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680100648"><span class="annot"><span class="annottext">Maybe [Message]
+</span><a href="#local-6989586621680100648"><span class="hs-identifier hs-var">messages_</span></a></span></span><span>
+</span><span id="line-34"></span><span>    </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">first_recommendation_rank :: NewsfeedItem -&gt; Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#first_recommendation_rank"><span class="hs-identifier hs-var">first_recommendation_rank</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680100649"><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100649"><span class="hs-identifier hs-var">first_recommendation_rank_</span></a></span></span><span>
+</span><span id="line-35"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-36"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedItemMessageAlbum&quot;</span></span><span>
+</span><span id="line-37"></span><span>        </span><span class="annot"><span class="annottext">String -&gt; ShowS
+forall a. [a] -&gt; [a] -&gt; [a]
+</span><span class="hs-operator hs-var">++</span></span><span> </span><span class="annot"><span class="annottext">[String] -&gt; String
+</span><a href="TD.Lib.Internal.html#cc"><span class="hs-identifier hs-var">I.cc</span></a></span><span>
+</span><span id="line-38"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;messages&quot;</span></span><span>                  </span><span class="annot"><span class="annottext">String -&gt; Maybe [Message] -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe [Message]
+</span><a href="#local-6989586621680100648"><span class="hs-identifier hs-var">messages_</span></a></span><span>
+</span><span id="line-39"></span><span>        </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;first_recommendation_rank&quot;</span></span><span> </span><span class="annot"><span class="annottext">String -&gt; Maybe Int -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100649"><span class="hs-identifier hs-var">first_recommendation_rank_</span></a></span><span>
+</span><span id="line-40"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-41"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedItem
+</span><a href="TD.Data.NewsfeedItem.html#NewsfeedItemInterestCategories"><span class="hs-identifier hs-var">NewsfeedItemInterestCategories</span></a></span><span>
+</span><span id="line-42"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedItemInterestCategories&quot;</span></span><span>
+</span><span id="line-43"></span><span>
+</span><span id="line-44"></span><span class="hs-keyword">instance</span><span> </span><span id="local-6989586621680100652"><span class="annot"><span class="hs-identifier hs-type">AT.FromJSON</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier hs-type">NewsfeedItem</span></a></span></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-45"></span><span>  </span><span id="local-6989586621680100695"><span class="annot"><span class="annottext">parseJSON :: Value -&gt; Parser NewsfeedItem
+</span><a href="#local-6989586621680100695"><span class="hs-identifier hs-var hs-var hs-var hs-var">parseJSON</span></a></span></span><span> </span><span id="local-6989586621680100697"><span class="annot"><span class="annottext">v :: Value
+</span><a href="#local-6989586621680100697"><span class="hs-identifier hs-var">v</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><span class="hs-identifier hs-type">AT.Object</span></span><span> </span><span id="local-6989586621680100699"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100699"><span class="hs-identifier hs-var">obj</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-46"></span><span>    </span><span id="local-6989586621680100700"><span class="annot"><span class="annottext">String
+</span><a href="#local-6989586621680100700"><span class="hs-identifier hs-var">t</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100699"><span class="hs-identifier hs-var">obj</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser String
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser a
+</span><span class="hs-operator hs-var">A..:</span></span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">String</span></span><span>
+</span><span id="line-47"></span><span>
+</span><span id="line-48"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">String
+</span><a href="#local-6989586621680100700"><span class="hs-identifier hs-var">t</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-49"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedItemMessage&quot;</span></span><span>            </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Value -&gt; Parser NewsfeedItem
+</span><a href="#local-6989586621680100702"><span class="hs-identifier hs-var">parseNewsfeedItemMessage</span></a></span><span> </span><span class="annot"><span class="annottext">Value
+</span><a href="#local-6989586621680100697"><span class="hs-identifier hs-var">v</span></a></span><span>
+</span><span id="line-50"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedItemMessageAlbum&quot;</span></span><span>       </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Value -&gt; Parser NewsfeedItem
+</span><a href="#local-6989586621680100703"><span class="hs-identifier hs-var">parseNewsfeedItemMessageAlbum</span></a></span><span> </span><span class="annot"><span class="annottext">Value
+</span><a href="#local-6989586621680100697"><span class="hs-identifier hs-var">v</span></a></span><span>
+</span><span id="line-51"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedItemInterestCategories&quot;</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedItem -&gt; Parser NewsfeedItem
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedItem
+</span><a href="TD.Data.NewsfeedItem.html#NewsfeedItemInterestCategories"><span class="hs-identifier hs-var">NewsfeedItemInterestCategories</span></a></span><span>
+</span><span id="line-52"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-identifier">_</span></span><span>                                </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Parser NewsfeedItem
+forall a. Monoid a =&gt; a
+</span><span class="hs-identifier hs-var">mempty</span></span><span>
+</span><span id="line-53"></span><span>    </span><span>
+</span><span id="line-54"></span><span>    </span><span class="hs-keyword">where</span><span>
+</span><span id="line-55"></span><span>      </span><span class="annot"><a href="#local-6989586621680100702"><span class="hs-identifier hs-type">parseNewsfeedItemMessage</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">A.Value</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier hs-type">NewsfeedItem</span></a></span><span>
+</span><span id="line-56"></span><span>      </span><span id="local-6989586621680100702"><span class="annot"><span class="annottext">parseNewsfeedItemMessage :: Value -&gt; Parser NewsfeedItem
+</span><a href="#local-6989586621680100702"><span class="hs-identifier hs-var hs-var">parseNewsfeedItemMessage</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+-&gt; (Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem
+forall a. String -&gt; (Object -&gt; Parser a) -&gt; Value -&gt; Parser a
+</span><span class="hs-identifier hs-var">A.withObject</span></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedItemMessage&quot;</span></span><span> </span><span class="annot"><span class="annottext">((Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem)
+-&gt; (Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621680100705"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100705"><span class="hs-identifier hs-var">o</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-57"></span><span>        </span><span id="local-6989586621680100706"><span class="annot"><span class="annottext">Maybe Message
+</span><a href="#local-6989586621680100706"><span class="hs-identifier hs-var">message_</span></a></span></span><span>             </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100705"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe Message)
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;message&quot;</span></span><span>
+</span><span id="line-58"></span><span>        </span><span id="local-6989586621680100708"><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100708"><span class="hs-identifier hs-var">recommendation_rank_</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100705"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe Int)
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;recommendation_rank&quot;</span></span><span>
+</span><span id="line-59"></span><span>        </span><span class="annot"><span class="annottext">NewsfeedItem -&gt; Parser NewsfeedItem
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">(NewsfeedItem -&gt; Parser NewsfeedItem)
+-&gt; NewsfeedItem -&gt; Parser NewsfeedItem
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessage"><span class="hs-identifier hs-type">NewsfeedItemMessage</span></a></span><span>
+</span><span id="line-60"></span><span>          </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">message :: Maybe Message
+</span><a href="TD.Data.NewsfeedItem.html#message"><span class="hs-identifier hs-var">message</span></a></span><span>             </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe Message
+</span><a href="#local-6989586621680100706"><span class="hs-identifier hs-var">message_</span></a></span><span>
+</span><span id="line-61"></span><span>          </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">recommendation_rank :: Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#recommendation_rank"><span class="hs-identifier hs-var">recommendation_rank</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100708"><span class="hs-identifier hs-var">recommendation_rank_</span></a></span><span>
+</span><span id="line-62"></span><span>          </span><span class="hs-special">}</span><span>
+</span><span id="line-63"></span><span>      </span><span class="annot"><a href="#local-6989586621680100703"><span class="hs-identifier hs-type">parseNewsfeedItemMessageAlbum</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">A.Value</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItem"><span class="hs-identifier hs-type">NewsfeedItem</span></a></span><span>
+</span><span id="line-64"></span><span>      </span><span id="local-6989586621680100703"><span class="annot"><span class="annottext">parseNewsfeedItemMessageAlbum :: Value -&gt; Parser NewsfeedItem
+</span><a href="#local-6989586621680100703"><span class="hs-identifier hs-var hs-var">parseNewsfeedItemMessageAlbum</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+-&gt; (Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem
+forall a. String -&gt; (Object -&gt; Parser a) -&gt; Value -&gt; Parser a
+</span><span class="hs-identifier hs-var">A.withObject</span></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedItemMessageAlbum&quot;</span></span><span> </span><span class="annot"><span class="annottext">((Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem)
+-&gt; (Object -&gt; Parser NewsfeedItem) -&gt; Value -&gt; Parser NewsfeedItem
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621680100709"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100709"><span class="hs-identifier hs-var">o</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-65"></span><span>        </span><span id="local-6989586621680100710"><span class="annot"><span class="annottext">Maybe [Message]
+</span><a href="#local-6989586621680100710"><span class="hs-identifier hs-var">messages_</span></a></span></span><span>                  </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100709"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe [Message])
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;messages&quot;</span></span><span>
+</span><span id="line-66"></span><span>        </span><span id="local-6989586621680100711"><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100711"><span class="hs-identifier hs-var">first_recommendation_rank_</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680100709"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe Int)
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;first_recommendation_rank&quot;</span></span><span>
+</span><span id="line-67"></span><span>        </span><span class="annot"><span class="annottext">NewsfeedItem -&gt; Parser NewsfeedItem
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">(NewsfeedItem -&gt; Parser NewsfeedItem)
+-&gt; NewsfeedItem -&gt; Parser NewsfeedItem
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedItem.html#NewsfeedItemMessageAlbum"><span class="hs-identifier hs-type">NewsfeedItemMessageAlbum</span></a></span><span>
+</span><span id="line-68"></span><span>          </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">messages :: Maybe [Message]
+</span><a href="TD.Data.NewsfeedItem.html#messages"><span class="hs-identifier hs-var">messages</span></a></span><span>                  </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe [Message]
+</span><a href="#local-6989586621680100710"><span class="hs-identifier hs-var">messages_</span></a></span><span>
+</span><span id="line-69"></span><span>          </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">first_recommendation_rank :: Maybe Int
+</span><a href="TD.Data.NewsfeedItem.html#first_recommendation_rank"><span class="hs-identifier hs-var">first_recommendation_rank</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe Int
+</span><a href="#local-6989586621680100711"><span class="hs-identifier hs-var">first_recommendation_rank_</span></a></span><span>
+</span><span id="line-70"></span><span>          </span><span class="hs-special">}</span><span>
+</span><span id="line-71"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">parseJSON</span></span><span> </span><span class="annot"><span class="annottext">Value
+</span><span class="hs-identifier">_</span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Parser NewsfeedItem
+forall a. Monoid a =&gt; a
+</span><span class="hs-identifier hs-var">mempty</span></span><span>
+</span><span id="line-72"></span><span>
+</span><span id="line-73"></span></pre></body></html>

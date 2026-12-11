@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><link rel="stylesheet" type="text/css" href="style.css" /><script type="text/javascript" src="highlight.js"></script></head><body><pre><span class="hs-keyword">module</span><span> </span><span class="hs-identifier">TD.Data.NewsfeedAction</span><span>
+</span><span id="line-2"></span><span>  </span><span class="hs-special">(</span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier">NewsfeedAction</span></a></span><span class="hs-special">(</span><span class="hs-glyph">..</span><span class="hs-special">)</span><span class="hs-special">)</span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-3"></span><span>
+</span><span id="line-4"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">A</span></span><span>
+</span><span id="line-5"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson.Types</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">AT</span></span><span>
+</span><span id="line-6"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html"><span class="hs-identifier">TD.Lib.Internal</span></a></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">I</span></span><span>
+</span><span id="line-7"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><a href="TD.Data.FileType.html"><span class="hs-identifier">TD.Data.FileType</span></a></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">FileType</span></span><span>
+</span><span id="line-8"></span><span>
+</span><span id="line-9"></span><span class="annot"><span class="hs-comment">-- | Describes an action with a message or a chat from the newsfeed that can't be observed by the server</span></span><span>
+</span><span id="line-10"></span><span class="hs-keyword">data</span><span> </span><span id="NewsfeedAction"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-var">NewsfeedAction</span></a></span></span><span>
+</span><span id="line-11"></span><span>  </span><span class="hs-glyph">=</span><span> </span><span id="NewsfeedActionShareMessage"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionShareMessage"><span class="hs-identifier hs-var">NewsfeedActionShareMessage</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ The message was shared outside of the app</span></span><span>
+</span><span id="line-12"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionCopyMessageLink"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionCopyMessageLink"><span class="hs-identifier hs-var">NewsfeedActionCopyMessageLink</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ A link to the message was copied</span></span><span>
+</span><span id="line-13"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionOpenLink"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenLink"><span class="hs-identifier hs-var">NewsfeedActionOpenLink</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ A link from the message was opened</span></span><span>
+</span><span id="line-14"></span><span>    </span><span class="hs-special">{</span><span> </span><span id="is_in_app"><span class="annot"><span class="annottext">NewsfeedAction -&gt; Maybe Bool
+</span><a href="TD.Data.NewsfeedAction.html#is_in_app"><span class="hs-identifier hs-var hs-var">is_in_app</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Pass true if the link was opened in the in-app browser; pass false if the link was opened in an external browser</span></span><span>
+</span><span id="line-15"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-16"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionOpenMedia"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMedia"><span class="hs-identifier hs-var">NewsfeedActionOpenMedia</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ A media file from the message was opened</span></span><span>
+</span><span id="line-17"></span><span>    </span><span class="hs-special">{</span><span> </span><span id="file_type"><span class="annot"><span class="annottext">NewsfeedAction -&gt; Maybe FileType
+</span><a href="TD.Data.NewsfeedAction.html#file_type"><span class="hs-identifier hs-var hs-var">file_type</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><a href="TD.Data.FileType.html#FileType"><span class="hs-identifier hs-type">FileType.FileType</span></a></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Type of the opened file; must be one of fileTypeAnimation, fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo, fileTypeVideoNote, or fileTypeVoiceNote</span></span><span>
+</span><span id="line-18"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-19"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionHideChat"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionHideChat"><span class="hs-identifier hs-var">NewsfeedActionHideChat</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ The chat was hidden in the newsfeed</span></span><span>
+</span><span id="line-20"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionOpenChat"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenChat"><span class="hs-identifier hs-var">NewsfeedActionOpenChat</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ The chat was opened from the newsfeed</span></span><span>
+</span><span id="line-21"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionOpenMessage"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMessage"><span class="hs-identifier hs-var">NewsfeedActionOpenMessage</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ The message was opened in the chat</span></span><span>
+</span><span id="line-22"></span><span>  </span><span class="hs-glyph">|</span><span> </span><span id="NewsfeedActionOpenInstantView"><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenInstantView"><span class="hs-identifier hs-var">NewsfeedActionOpenInstantView</span></a></span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ An Instant View of a link from the message was opened</span></span><span>
+</span><span id="line-23"></span><span>  </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621680000101"><span id="local-6989586621680000108"><span class="annot"><span class="annottext">NewsfeedAction -&gt; NewsfeedAction -&gt; Bool
+(NewsfeedAction -&gt; NewsfeedAction -&gt; Bool)
+-&gt; (NewsfeedAction -&gt; NewsfeedAction -&gt; Bool) -&gt; Eq NewsfeedAction
+forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
+$c== :: NewsfeedAction -&gt; NewsfeedAction -&gt; Bool
+== :: NewsfeedAction -&gt; NewsfeedAction -&gt; Bool
+$c/= :: NewsfeedAction -&gt; NewsfeedAction -&gt; Bool
+/= :: NewsfeedAction -&gt; NewsfeedAction -&gt; Bool
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621680000115"><span id="local-6989586621680000125"><span id="local-6989586621680000129"><span class="annot"><span class="annottext">Int -&gt; NewsfeedAction -&gt; ShowS
+[NewsfeedAction] -&gt; ShowS
+NewsfeedAction -&gt; String
+(Int -&gt; NewsfeedAction -&gt; ShowS)
+-&gt; (NewsfeedAction -&gt; String)
+-&gt; ([NewsfeedAction] -&gt; ShowS)
+-&gt; Show NewsfeedAction
+forall a.
+(Int -&gt; a -&gt; ShowS) -&gt; (a -&gt; String) -&gt; ([a] -&gt; ShowS) -&gt; Show a
+$cshowsPrec :: Int -&gt; NewsfeedAction -&gt; ShowS
+showsPrec :: Int -&gt; NewsfeedAction -&gt; ShowS
+$cshow :: NewsfeedAction -&gt; String
+show :: NewsfeedAction -&gt; String
+$cshowList :: [NewsfeedAction] -&gt; ShowS
+showList :: [NewsfeedAction] -&gt; ShowS
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></span></span></span></span><span class="hs-special">)</span><span>
+</span><span id="line-24"></span><span>
+</span><span id="line-25"></span><span class="hs-keyword">instance</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html#ShortShow"><span class="hs-identifier hs-type">I.ShortShow</span></a></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-type">NewsfeedAction</span></a></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-26"></span><span>  </span><span id="local-6989586621680000145"><span class="annot"><span class="annottext">shortShow :: NewsfeedAction -&gt; String
+</span><a href="#local-6989586621680000145"><span class="hs-identifier hs-var hs-var hs-var hs-var">shortShow</span></a></span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionShareMessage"><span class="hs-identifier hs-var">NewsfeedActionShareMessage</span></a></span><span>
+</span><span id="line-27"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionShareMessage&quot;</span></span><span>
+</span><span id="line-28"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionCopyMessageLink"><span class="hs-identifier hs-var">NewsfeedActionCopyMessageLink</span></a></span><span>
+</span><span id="line-29"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionCopyMessageLink&quot;</span></span><span>
+</span><span id="line-30"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenLink"><span class="hs-identifier hs-type">NewsfeedActionOpenLink</span></a></span><span>
+</span><span id="line-31"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">is_in_app :: NewsfeedAction -&gt; Maybe Bool
+</span><a href="TD.Data.NewsfeedAction.html#is_in_app"><span class="hs-identifier hs-var">is_in_app</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680000147"><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000147"><span class="hs-identifier hs-var">is_in_app_</span></a></span></span><span>
+</span><span id="line-32"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-33"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenLink&quot;</span></span><span>
+</span><span id="line-34"></span><span>        </span><span class="annot"><span class="annottext">String -&gt; ShowS
+forall a. [a] -&gt; [a] -&gt; [a]
+</span><span class="hs-operator hs-var">++</span></span><span> </span><span class="annot"><span class="annottext">[String] -&gt; String
+</span><a href="TD.Lib.Internal.html#cc"><span class="hs-identifier hs-var">I.cc</span></a></span><span>
+</span><span id="line-35"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;is_in_app&quot;</span></span><span> </span><span class="annot"><span class="annottext">String -&gt; Maybe Bool -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000147"><span class="hs-identifier hs-var">is_in_app_</span></a></span><span>
+</span><span id="line-36"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-37"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMedia"><span class="hs-identifier hs-type">NewsfeedActionOpenMedia</span></a></span><span>
+</span><span id="line-38"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">file_type :: NewsfeedAction -&gt; Maybe FileType
+</span><a href="TD.Data.NewsfeedAction.html#file_type"><span class="hs-identifier hs-var">file_type</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680000150"><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000150"><span class="hs-identifier hs-var">file_type_</span></a></span></span><span>
+</span><span id="line-39"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-40"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenMedia&quot;</span></span><span>
+</span><span id="line-41"></span><span>        </span><span class="annot"><span class="annottext">String -&gt; ShowS
+forall a. [a] -&gt; [a] -&gt; [a]
+</span><span class="hs-operator hs-var">++</span></span><span> </span><span class="annot"><span class="annottext">[String] -&gt; String
+</span><a href="TD.Lib.Internal.html#cc"><span class="hs-identifier hs-var">I.cc</span></a></span><span>
+</span><span id="line-42"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;file_type&quot;</span></span><span> </span><span class="annot"><span class="annottext">String -&gt; Maybe FileType -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000150"><span class="hs-identifier hs-var">file_type_</span></a></span><span>
+</span><span id="line-43"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-44"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionHideChat"><span class="hs-identifier hs-var">NewsfeedActionHideChat</span></a></span><span>
+</span><span id="line-45"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionHideChat&quot;</span></span><span>
+</span><span id="line-46"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenChat"><span class="hs-identifier hs-var">NewsfeedActionOpenChat</span></a></span><span>
+</span><span id="line-47"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenChat&quot;</span></span><span>
+</span><span id="line-48"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMessage"><span class="hs-identifier hs-var">NewsfeedActionOpenMessage</span></a></span><span>
+</span><span id="line-49"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenMessage&quot;</span></span><span>
+</span><span id="line-50"></span><span>  </span><span class="annot"><a href="TD.Lib.Internal.html#shortShow"><span class="hs-identifier hs-var">shortShow</span></a></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenInstantView"><span class="hs-identifier hs-var">NewsfeedActionOpenInstantView</span></a></span><span>
+</span><span id="line-51"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenInstantView&quot;</span></span><span>
+</span><span id="line-52"></span><span>
+</span><span id="line-53"></span><span class="hs-keyword">instance</span><span> </span><span id="local-6989586621680000153"><span class="annot"><span class="hs-identifier hs-type">AT.FromJSON</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-type">NewsfeedAction</span></a></span></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-54"></span><span>  </span><span id="local-6989586621680000205"><span class="annot"><span class="annottext">parseJSON :: Value -&gt; Parser NewsfeedAction
+</span><a href="#local-6989586621680000205"><span class="hs-identifier hs-var hs-var hs-var hs-var">parseJSON</span></a></span></span><span> </span><span id="local-6989586621680000207"><span class="annot"><span class="annottext">v :: Value
+</span><a href="#local-6989586621680000207"><span class="hs-identifier hs-var">v</span></a></span></span><span class="hs-glyph">@</span><span class="hs-special">(</span><span class="annot"><span class="hs-identifier hs-type">AT.Object</span></span><span> </span><span id="local-6989586621680000209"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000209"><span class="hs-identifier hs-var">obj</span></a></span></span><span class="hs-special">)</span><span> </span><span class="hs-glyph">=</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-55"></span><span>    </span><span id="local-6989586621680000210"><span class="annot"><span class="annottext">String
+</span><a href="#local-6989586621680000210"><span class="hs-identifier hs-var">t</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000209"><span class="hs-identifier hs-var">obj</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser String
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser a
+</span><span class="hs-operator hs-var">A..:</span></span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">String</span></span><span>
+</span><span id="line-56"></span><span>
+</span><span id="line-57"></span><span>    </span><span class="hs-keyword">case</span><span> </span><span class="annot"><span class="annottext">String
+</span><a href="#local-6989586621680000210"><span class="hs-identifier hs-var">t</span></a></span><span> </span><span class="hs-keyword">of</span><span>
+</span><span id="line-58"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionShareMessage&quot;</span></span><span>    </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionShareMessage"><span class="hs-identifier hs-var">NewsfeedActionShareMessage</span></a></span><span>
+</span><span id="line-59"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionCopyMessageLink&quot;</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionCopyMessageLink"><span class="hs-identifier hs-var">NewsfeedActionCopyMessageLink</span></a></span><span>
+</span><span id="line-60"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionOpenLink&quot;</span></span><span>        </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Value -&gt; Parser NewsfeedAction
+</span><a href="#local-6989586621680000212"><span class="hs-identifier hs-var">parseNewsfeedActionOpenLink</span></a></span><span> </span><span class="annot"><span class="annottext">Value
+</span><a href="#local-6989586621680000207"><span class="hs-identifier hs-var">v</span></a></span><span>
+</span><span id="line-61"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionOpenMedia&quot;</span></span><span>       </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Value -&gt; Parser NewsfeedAction
+</span><a href="#local-6989586621680000213"><span class="hs-identifier hs-var">parseNewsfeedActionOpenMedia</span></a></span><span> </span><span class="annot"><span class="annottext">Value
+</span><a href="#local-6989586621680000207"><span class="hs-identifier hs-var">v</span></a></span><span>
+</span><span id="line-62"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionHideChat&quot;</span></span><span>        </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionHideChat"><span class="hs-identifier hs-var">NewsfeedActionHideChat</span></a></span><span>
+</span><span id="line-63"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionOpenChat&quot;</span></span><span>        </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenChat"><span class="hs-identifier hs-var">NewsfeedActionOpenChat</span></a></span><span>
+</span><span id="line-64"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionOpenMessage&quot;</span></span><span>     </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMessage"><span class="hs-identifier hs-var">NewsfeedActionOpenMessage</span></a></span><span>
+</span><span id="line-65"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;newsfeedActionOpenInstantView&quot;</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenInstantView"><span class="hs-identifier hs-var">NewsfeedActionOpenInstantView</span></a></span><span>
+</span><span id="line-66"></span><span>      </span><span class="annot"><span class="annottext">String
+</span><span class="hs-identifier">_</span></span><span>                               </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="annottext">Parser NewsfeedAction
+forall a. Monoid a =&gt; a
+</span><span class="hs-identifier hs-var">mempty</span></span><span>
+</span><span id="line-67"></span><span>    </span><span>
+</span><span id="line-68"></span><span>    </span><span class="hs-keyword">where</span><span>
+</span><span id="line-69"></span><span>      </span><span class="annot"><a href="#local-6989586621680000212"><span class="hs-identifier hs-type">parseNewsfeedActionOpenLink</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">A.Value</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-type">NewsfeedAction</span></a></span><span>
+</span><span id="line-70"></span><span>      </span><span id="local-6989586621680000212"><span class="annot"><span class="annottext">parseNewsfeedActionOpenLink :: Value -&gt; Parser NewsfeedAction
+</span><a href="#local-6989586621680000212"><span class="hs-identifier hs-var hs-var">parseNewsfeedActionOpenLink</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+-&gt; (Object -&gt; Parser NewsfeedAction)
+-&gt; Value
+-&gt; Parser NewsfeedAction
+forall a. String -&gt; (Object -&gt; Parser a) -&gt; Value -&gt; Parser a
+</span><span class="hs-identifier hs-var">A.withObject</span></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenLink&quot;</span></span><span> </span><span class="annot"><span class="annottext">((Object -&gt; Parser NewsfeedAction)
+ -&gt; Value -&gt; Parser NewsfeedAction)
+-&gt; (Object -&gt; Parser NewsfeedAction)
+-&gt; Value
+-&gt; Parser NewsfeedAction
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621680000215"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000215"><span class="hs-identifier hs-var">o</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-71"></span><span>        </span><span id="local-6989586621680000216"><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000216"><span class="hs-identifier hs-var">is_in_app_</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000215"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe Bool)
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;is_in_app&quot;</span></span><span>
+</span><span id="line-72"></span><span>        </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">(NewsfeedAction -&gt; Parser NewsfeedAction)
+-&gt; NewsfeedAction -&gt; Parser NewsfeedAction
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenLink"><span class="hs-identifier hs-type">NewsfeedActionOpenLink</span></a></span><span>
+</span><span id="line-73"></span><span>          </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">is_in_app :: Maybe Bool
+</span><a href="TD.Data.NewsfeedAction.html#is_in_app"><span class="hs-identifier hs-var">is_in_app</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000216"><span class="hs-identifier hs-var">is_in_app_</span></a></span><span>
+</span><span id="line-74"></span><span>          </span><span class="hs-special">}</span><span>
+</span><span id="line-75"></span><span>      </span><span class="annot"><a href="#local-6989586621680000213"><span class="hs-identifier hs-type">parseNewsfeedActionOpenMedia</span></a></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">A.Value</span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="annot"><span class="hs-identifier hs-type">AT.Parser</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-type">NewsfeedAction</span></a></span><span>
+</span><span id="line-76"></span><span>      </span><span id="local-6989586621680000213"><span class="annot"><span class="annottext">parseNewsfeedActionOpenMedia :: Value -&gt; Parser NewsfeedAction
+</span><a href="#local-6989586621680000213"><span class="hs-identifier hs-var hs-var">parseNewsfeedActionOpenMedia</span></a></span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+-&gt; (Object -&gt; Parser NewsfeedAction)
+-&gt; Value
+-&gt; Parser NewsfeedAction
+forall a. String -&gt; (Object -&gt; Parser a) -&gt; Value -&gt; Parser a
+</span><span class="hs-identifier hs-var">A.withObject</span></span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;NewsfeedActionOpenMedia&quot;</span></span><span> </span><span class="annot"><span class="annottext">((Object -&gt; Parser NewsfeedAction)
+ -&gt; Value -&gt; Parser NewsfeedAction)
+-&gt; (Object -&gt; Parser NewsfeedAction)
+-&gt; Value
+-&gt; Parser NewsfeedAction
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="hs-glyph">\</span><span id="local-6989586621680000218"><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000218"><span class="hs-identifier hs-var">o</span></a></span></span><span> </span><span class="hs-glyph">-&gt;</span><span> </span><span class="hs-keyword">do</span><span>
+</span><span id="line-77"></span><span>        </span><span id="local-6989586621680000219"><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000219"><span class="hs-identifier hs-var">file_type_</span></a></span></span><span> </span><span class="hs-glyph">&lt;-</span><span> </span><span class="annot"><span class="annottext">Object
+</span><a href="#local-6989586621680000218"><span class="hs-identifier hs-var">o</span></a></span><span> </span><span class="annot"><span class="annottext">Object -&gt; Key -&gt; Parser (Maybe FileType)
+forall a. FromJSON a =&gt; Object -&gt; Key -&gt; Parser (Maybe a)
+</span><span class="hs-operator hs-var">A..:?</span></span><span>  </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;file_type&quot;</span></span><span>
+</span><span id="line-78"></span><span>        </span><span class="annot"><span class="annottext">NewsfeedAction -&gt; Parser NewsfeedAction
+forall a. a -&gt; Parser a
+forall (f :: * -&gt; *) a. Applicative f =&gt; a -&gt; f a
+</span><span class="hs-identifier hs-var">pure</span></span><span> </span><span class="annot"><span class="annottext">(NewsfeedAction -&gt; Parser NewsfeedAction)
+-&gt; NewsfeedAction -&gt; Parser NewsfeedAction
+forall a b. (a -&gt; b) -&gt; a -&gt; b
+</span><span class="hs-operator hs-var">$</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMedia"><span class="hs-identifier hs-type">NewsfeedActionOpenMedia</span></a></span><span>
+</span><span id="line-79"></span><span>          </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">file_type :: Maybe FileType
+</span><a href="TD.Data.NewsfeedAction.html#file_type"><span class="hs-identifier hs-var">file_type</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000219"><span class="hs-identifier hs-var">file_type_</span></a></span><span>
+</span><span id="line-80"></span><span>          </span><span class="hs-special">}</span><span>
+</span><span id="line-81"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">parseJSON</span></span><span> </span><span class="annot"><span class="annottext">Value
+</span><span class="hs-identifier">_</span></span><span> </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">Parser NewsfeedAction
+forall a. Monoid a =&gt; a
+</span><span class="hs-identifier hs-var">mempty</span></span><span>
+</span><span id="line-82"></span><span>
+</span><span id="line-83"></span><span class="hs-keyword">instance</span><span> </span><span id="local-6989586621680000222"><span id="local-6989586621680000226"><span id="local-6989586621680000229"><span class="annot"><span class="hs-identifier hs-type">AT.ToJSON</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedAction"><span class="hs-identifier hs-type">NewsfeedAction</span></a></span></span></span></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-84"></span><span>  </span><span id="local-6989586621680000280"><span class="annot"><span class="annottext">toJSON :: NewsfeedAction -&gt; Value
+</span><a href="#local-6989586621680000280"><span class="hs-identifier hs-var hs-var hs-var hs-var">toJSON</span></a></span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionShareMessage"><span class="hs-identifier hs-var">NewsfeedActionShareMessage</span></a></span><span>
+</span><span id="line-85"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-86"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionShareMessage&quot;</span></span><span>
+</span><span id="line-87"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-88"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionCopyMessageLink"><span class="hs-identifier hs-var">NewsfeedActionCopyMessageLink</span></a></span><span>
+</span><span id="line-89"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-90"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionCopyMessageLink&quot;</span></span><span>
+</span><span id="line-91"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-92"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenLink"><span class="hs-identifier hs-type">NewsfeedActionOpenLink</span></a></span><span>
+</span><span id="line-93"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">is_in_app :: NewsfeedAction -&gt; Maybe Bool
+</span><a href="TD.Data.NewsfeedAction.html#is_in_app"><span class="hs-identifier hs-var">is_in_app</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680000285"><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000285"><span class="hs-identifier hs-var">is_in_app_</span></a></span></span><span>
+</span><span id="line-94"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-95"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-96"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span>     </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionOpenLink&quot;</span></span><span>
+</span><span id="line-97"></span><span>        </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;is_in_app&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Maybe Bool -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680000285"><span class="hs-identifier hs-var">is_in_app_</span></a></span><span>
+</span><span id="line-98"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-99"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMedia"><span class="hs-identifier hs-type">NewsfeedActionOpenMedia</span></a></span><span>
+</span><span id="line-100"></span><span>    </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">file_type :: NewsfeedAction -&gt; Maybe FileType
+</span><a href="TD.Data.NewsfeedAction.html#file_type"><span class="hs-identifier hs-var">file_type</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680000286"><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000286"><span class="hs-identifier hs-var">file_type_</span></a></span></span><span>
+</span><span id="line-101"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-102"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-103"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span>     </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionOpenMedia&quot;</span></span><span>
+</span><span id="line-104"></span><span>        </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;file_type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Maybe FileType -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Maybe FileType
+</span><a href="#local-6989586621680000286"><span class="hs-identifier hs-var">file_type_</span></a></span><span>
+</span><span id="line-105"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-106"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionHideChat"><span class="hs-identifier hs-var">NewsfeedActionHideChat</span></a></span><span>
+</span><span id="line-107"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-108"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionHideChat&quot;</span></span><span>
+</span><span id="line-109"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-110"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenChat"><span class="hs-identifier hs-var">NewsfeedActionOpenChat</span></a></span><span>
+</span><span id="line-111"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-112"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionOpenChat&quot;</span></span><span>
+</span><span id="line-113"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-114"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenMessage"><span class="hs-identifier hs-var">NewsfeedActionOpenMessage</span></a></span><span>
+</span><span id="line-115"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-116"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionOpenMessage&quot;</span></span><span>
+</span><span id="line-117"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-118"></span><span>  </span><span class="annot"><span class="hs-identifier hs-var">toJSON</span></span><span> </span><span class="annot"><span class="annottext">NewsfeedAction
+</span><a href="TD.Data.NewsfeedAction.html#NewsfeedActionOpenInstantView"><span class="hs-identifier hs-var">NewsfeedActionOpenInstantView</span></a></span><span>
+</span><span id="line-119"></span><span>      </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-120"></span><span>        </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;newsfeedActionOpenInstantView&quot;</span></span><span>
+</span><span id="line-121"></span><span>        </span><span class="hs-special">]</span><span>
+</span><span id="line-122"></span><span>
+</span><span id="line-123"></span></pre></body></html>

@@ -7,7 +7,7 @@
 --   Please see the README on GitHub at
 --   <a>https://github.com/mejgun/haskell-tdlib</a>
 @package haskell-tdlib
-@version 2.1.32.0
+@version 2.1.34.0
 
 module TD.Lib.Internal
 newtype Extra
@@ -1185,6 +1185,68 @@ instance GHC.Classes.Eq TD.Data.TonWalletState.TonWalletState
 instance TD.Lib.Internal.ShortShow TD.Data.TonWalletState.TonWalletState
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.TonWalletState.TonWalletState
 
+module TD.Data.TonWalletStakingTransaction
+data TonWalletStakingTransaction
+
+-- | Describes a staking transaction that must be sent from the TON wallet
+--   of the current user. The transaction must be signed with the default
+--   send mode for regular transfers and sent using
+--   sendTonWalletTransaction
+TonWalletStakingTransaction :: Maybe Text -> Maybe Int -> Maybe ByteString -> TonWalletStakingTransaction
+
+-- | Address on the TON blockchain to which the message must be sent
+[destination_address] :: TonWalletStakingTransaction -> Maybe Text
+
+-- | The amount that must be attached to the message, in the smallest units
+--   of TON Grams; must be used without any changes
+[gram_amount] :: TonWalletStakingTransaction -> Maybe Int
+
+-- | Body of the message
+[body] :: TonWalletStakingTransaction -> Maybe ByteString
+instance GHC.Show.Show TD.Data.TonWalletStakingTransaction.TonWalletStakingTransaction
+instance GHC.Classes.Eq TD.Data.TonWalletStakingTransaction.TonWalletStakingTransaction
+instance TD.Lib.Internal.ShortShow TD.Data.TonWalletStakingTransaction.TonWalletStakingTransaction
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.TonWalletStakingTransaction.TonWalletStakingTransaction
+
+module TD.Data.TonWalletStakingInfo
+data TonWalletStakingInfo
+
+-- | Contains information about staking of TON Grams from the TON wallet of
+--   the current user
+TonWalletStakingInfo :: Maybe Bool -> Maybe Bool -> Maybe Double -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> TonWalletStakingInfo
+
+-- | True, if staking is temporarily halted; all staking operations are
+--   unavailable
+[is_halted] :: TonWalletStakingInfo -> Maybe Bool
+
+-- | True, if new deposits aren't accepted; staked TON Grams can still be
+--   withdrawn
+[are_deposits_closed] :: TonWalletStakingInfo -> Maybe Bool
+
+-- | Estimated annual rate of return for the current staking round as a
+--   fraction; for example, 0.114 means 11.4% per year. The rate isn't
+--   guaranteed
+[annual_rate] :: TonWalletStakingInfo -> Maybe Double
+
+-- | The current value of staked TON Grams, in the smallest units of TON
+--   Grams; grows automatically as staking rewards are received
+[staked_amount] :: TonWalletStakingInfo -> Maybe Int
+
+-- | The part of staked_amount that can be withdrawn immediately, in the
+--   smallest units of TON Grams
+[available_amount] :: TonWalletStakingInfo -> Maybe Int
+
+-- | The amount that will be automatically received after the end of the
+--   current staking round, in the smallest units of TON Grams
+[pending_amount] :: TonWalletStakingInfo -> Maybe Int
+
+-- | Point in time (Unix timestamp) when the current staking round ends
+[round_close_date] :: TonWalletStakingInfo -> Maybe Int
+instance GHC.Show.Show TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
+instance GHC.Classes.Eq TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
+instance TD.Lib.Internal.ShortShow TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
+
 module TD.Data.TonWalletSecretPhrase
 data TonWalletSecretPhrase
 
@@ -1952,8 +2014,7 @@ SuggestedPostPriceStar :: Maybe Int -> SuggestedPostPrice
 -- | Describes price of a suggested post in TON Grams
 SuggestedPostPriceGram :: Maybe Int -> SuggestedPostPrice
 
--- | The amount of 1/100 of a Gram expected to be paid for the post;
---   getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
+-- | The amount of 1/100 of a Gram expected to be paid for the post
 [gram_cent_count] :: SuggestedPostPrice -> Maybe Int
 instance GHC.Show.Show TD.Data.SuggestedPostPrice.SuggestedPostPrice
 instance GHC.Classes.Eq TD.Data.SuggestedPostPrice.SuggestedPostPrice
@@ -5411,6 +5472,85 @@ instance GHC.Classes.Eq TD.Data.NotificationGroupType.NotificationGroupType
 instance TD.Lib.Internal.ShortShow TD.Data.NotificationGroupType.NotificationGroupType
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NotificationGroupType.NotificationGroupType
 
+module TD.Data.NewsfeedRecommendation
+data NewsfeedRecommendation
+
+-- | Describes a message recommendation from the newsfeed
+NewsfeedRecommendation :: Maybe Int -> Maybe Int -> NewsfeedRecommendation
+
+-- | Identifier of the list of recommendations
+[recommendation_id] :: NewsfeedRecommendation -> Maybe Int
+
+-- | Rank of the recommended message in the list of recommendations
+[rank] :: NewsfeedRecommendation -> Maybe Int
+defaultNewsfeedRecommendation :: NewsfeedRecommendation
+instance GHC.Show.Show TD.Data.NewsfeedRecommendation.NewsfeedRecommendation
+instance GHC.Classes.Eq TD.Data.NewsfeedRecommendation.NewsfeedRecommendation
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedRecommendation.NewsfeedRecommendation
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedRecommendation.NewsfeedRecommendation
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.NewsfeedRecommendation.NewsfeedRecommendation
+
+module TD.Data.NewsfeedPosition
+data NewsfeedPosition
+
+-- | Describes a position in the newsfeed
+NewsfeedPosition :: Maybe Int -> Maybe Int -> Maybe Int -> NewsfeedPosition
+
+-- | Point in time (Unix timestamp) when the message was sent
+[date] :: NewsfeedPosition -> Maybe Int
+
+-- | Identifier of the channel chat that sent the message
+[chat_id] :: NewsfeedPosition -> Maybe Int
+
+-- | Identifier of the message
+[message_id] :: NewsfeedPosition -> Maybe Int
+defaultNewsfeedPosition :: NewsfeedPosition
+instance GHC.Show.Show TD.Data.NewsfeedPosition.NewsfeedPosition
+instance GHC.Classes.Eq TD.Data.NewsfeedPosition.NewsfeedPosition
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedPosition.NewsfeedPosition
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedPosition.NewsfeedPosition
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.NewsfeedPosition.NewsfeedPosition
+
+module TD.Data.NewsfeedInterestCategory
+data NewsfeedInterestCategory
+
+-- | Describes an interest category used to recommend messages for the
+--   newsfeed
+NewsfeedInterestCategory :: Maybe Int -> Maybe Text -> Maybe Text -> Maybe Int -> NewsfeedInterestCategory
+
+-- | Unique identifier of the category
+[_id] :: NewsfeedInterestCategory -> Maybe Int
+
+-- | Title of the category
+[title] :: NewsfeedInterestCategory -> Maybe Text
+
+-- | Emoji corresponding to the category; may be empty
+[emoji] :: NewsfeedInterestCategory -> Maybe Text
+
+-- | Identifier of the custom emoji corresponding to the category; 0 if
+--   none
+[custom_emoji_id] :: NewsfeedInterestCategory -> Maybe Int
+instance GHC.Show.Show TD.Data.NewsfeedInterestCategory.NewsfeedInterestCategory
+instance GHC.Classes.Eq TD.Data.NewsfeedInterestCategory.NewsfeedInterestCategory
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedInterestCategory.NewsfeedInterestCategory
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedInterestCategory.NewsfeedInterestCategory
+
+module TD.Data.NewsfeedInterestCategories
+data NewsfeedInterestCategories
+
+-- | Contains a list of interest categories
+NewsfeedInterestCategories :: Maybe [NewsfeedInterestCategory] -> Maybe [Int] -> NewsfeedInterestCategories
+
+-- | List of available interest categories
+[categories] :: NewsfeedInterestCategories -> Maybe [NewsfeedInterestCategory]
+
+-- | Identifiers of the interest categories chosen by the current user
+[selected_category_ids] :: NewsfeedInterestCategories -> Maybe [Int]
+instance GHC.Show.Show TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
+instance GHC.Classes.Eq TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
+
 module TD.Data.NewChatPrivacySettings
 data NewChatPrivacySettings
 
@@ -5656,6 +5796,13 @@ MessageSourceNotification :: MessageSource
 -- | The message was screenshotted; the source must be used only if the
 --   message content was visible during the screenshot
 MessageSourceScreenshot :: MessageSource
+
+-- | The message is from the newsfeed, including recommended messages
+MessageSourceNewsfeed :: MessageSource
+
+-- | The message is from a story; for example, the message was reposted to
+--   a story
+MessageSourceStory :: MessageSource
 
 -- | The message is from some other source
 MessageSourceOther :: MessageSource
@@ -7256,10 +7403,10 @@ data InputSuggestedPostInfo
 InputSuggestedPostInfo :: Maybe SuggestedPostPrice -> Maybe Int -> InputSuggestedPostInfo
 
 -- | Price of the suggested post; pass null to suggest a post without
---   payment. If the current user isn't an administrator of the channel
---   direct messages chat and doesn't have enough funds to pay for the
---   post, then the error <a>BALANCE_TOO_LOW</a> will be returned
---   immediately
+--   payment; suggestedPostPriceGram isn't supported. If the current user
+--   isn't an administrator of the channel direct messages chat and doesn't
+--   have enough funds to pay for the post, then the error
+--   <a>BALANCE_TOO_LOW</a> will be returned immediately
 [price] :: InputSuggestedPostInfo -> Maybe SuggestedPostPrice
 
 -- | Point in time (Unix timestamp) when the post is expected to be
@@ -9324,8 +9471,7 @@ instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.GiftPurchaseLimits.GiftPurch
 module TD.Data.GiftOnChainSaleTransaction
 
 -- | Describes a transaction that must be sent from the TON wallet of the
---   current user to buy an upgraded gift on-chain, put it up for sale,
---   change its price, or cancel its sale
+--   current user
 data GiftOnChainSaleTransaction
 
 -- | The transaction for a gift sold on-chain on Fragment. The transaction
@@ -9969,6 +10115,50 @@ instance GHC.Classes.Eq TD.Data.StorageStatistics.StorageStatistics
 instance TD.Lib.Internal.ShortShow TD.Data.StorageStatistics.StorageStatistics
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.StorageStatistics.StorageStatistics
 
+module TD.Data.NewsfeedAction
+
+-- | Describes an action with a message or a chat from the newsfeed that
+--   can't be observed by the server
+data NewsfeedAction
+
+-- | The message was shared outside of the app
+NewsfeedActionShareMessage :: NewsfeedAction
+
+-- | A link to the message was copied
+NewsfeedActionCopyMessageLink :: NewsfeedAction
+
+-- | A link from the message was opened
+NewsfeedActionOpenLink :: Maybe Bool -> NewsfeedAction
+
+-- | Pass true if the link was opened in the in-app browser; pass false if
+--   the link was opened in an external browser
+[is_in_app] :: NewsfeedAction -> Maybe Bool
+
+-- | A media file from the message was opened
+NewsfeedActionOpenMedia :: Maybe FileType -> NewsfeedAction
+
+-- | Type of the opened file; must be one of fileTypeAnimation,
+--   fileTypeAudio, fileTypeDocument, fileTypePhoto, fileTypeVideo,
+--   fileTypeVideoNote, or fileTypeVoiceNote
+[file_type] :: NewsfeedAction -> Maybe FileType
+
+-- | The chat was hidden in the newsfeed
+NewsfeedActionHideChat :: NewsfeedAction
+
+-- | The chat was opened from the newsfeed
+NewsfeedActionOpenChat :: NewsfeedAction
+
+-- | The message was opened in the chat
+NewsfeedActionOpenMessage :: NewsfeedAction
+
+-- | An Instant View of a link from the message was opened
+NewsfeedActionOpenInstantView :: NewsfeedAction
+instance GHC.Show.Show TD.Data.NewsfeedAction.NewsfeedAction
+instance GHC.Classes.Eq TD.Data.NewsfeedAction.NewsfeedAction
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedAction.NewsfeedAction
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedAction.NewsfeedAction
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.NewsfeedAction.NewsfeedAction
+
 module TD.Data.NetworkStatisticsEntry
 
 -- | Contains statistics about network usage
@@ -10548,7 +10738,7 @@ module TD.Data.Gift
 data Gift
 
 -- | Describes a gift that can be sent to another user or channel chat
-Gift :: Maybe Int -> Maybe Int -> Maybe Sticker -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe GiftAuction -> Maybe Int -> Maybe GiftPurchaseLimits -> Maybe GiftPurchaseLimits -> Maybe GiftBackground -> Maybe Int -> Maybe Int -> Gift
+Gift :: Maybe Int -> Maybe Int -> Maybe Sticker -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe GiftAuction -> Maybe Int -> Maybe GiftPurchaseLimits -> Maybe GiftPurchaseLimits -> Maybe GiftBackground -> Maybe Int -> Maybe Int -> Gift
 
 -- | Unique identifier of the gift
 [_id] :: Gift -> Maybe Int
@@ -10584,6 +10774,9 @@ Gift :: Maybe Int -> Maybe Int -> Maybe Sticker -> Maybe Int -> Maybe Int -> May
 
 -- | True, if the gift can be bought only by Telegram Premium subscribers
 [is_premium] :: Gift -> Maybe Bool
+
+-- | True, if the gift is new and must be marked with a <a>NEW</a> badge
+[is_new] :: Gift -> Maybe Bool
 
 -- | Information about the auction at which the gift can be purchased; may
 --   be null if the gift can be purchased directly
@@ -11741,7 +11934,7 @@ TonConnectManifestInfo :: Maybe Text -> Maybe Text -> Maybe Document -> TonConne
 -- | Name of the dApp
 [name] :: TonConnectManifest -> Maybe Text
 
--- | App icon in PNG or ICO format
+-- | App icon in PNG or ICO format; may be null if the dApp has no icon
 [icon] :: TonConnectManifest -> Maybe Document
 
 -- | The manifest has failed to download
@@ -12538,7 +12731,7 @@ data UpgradeGiftResult
 -- | Contains result of gift upgrading
 UpgradeGiftResult :: Maybe UpgradedGift -> Maybe Text -> Maybe Bool -> Maybe Bool -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> UpgradeGiftResult
 
--- | The upgraded gift
+-- | The upgraded gift; may be null for bots
 [gift] :: UpgradeGiftResult -> Maybe UpgradedGift
 
 -- | Unique identifier of the received gift for the current user
@@ -12973,6 +13166,23 @@ TonWalletTransactionTypeTelegramGiftOfferExpiration :: Maybe TonNft -> Maybe Tex
 -- | The amount returned to the buyer, in the smallest units of TON Grams
 [refund_amount] :: TonWalletTransactionType -> Maybe Int
 
+-- | TON Grams were deposited for staking
+TonWalletTransactionTypeStakingDeposit :: Maybe Int -> TonWalletTransactionType
+
+-- | The received amount, in the smallest units of TON Grams
+[amount] :: TonWalletTransactionType -> Maybe Int
+
+-- | Staked TON Grams were withdrawn to the wallet
+TonWalletTransactionTypeStakingWithdrawal :: Maybe Int -> TonWalletTransactionType
+
+-- | The received amount, in the smallest units of TON Grams
+[amount] :: TonWalletTransactionType -> Maybe Int
+
+-- | A withdrawal of staked TON Grams was requested. The TON Grams will be
+--   received in a separate transaction after the end of the current
+--   staking round
+TonWalletTransactionTypeStakingWithdrawalRequest :: TonWalletTransactionType
+
 -- | Change of the wallet key
 TonWalletTransactionTypeKeyChange :: TonWalletTransactionType
 instance GHC.Show.Show TD.Data.TonWalletTransactionType.TonWalletTransactionType
@@ -13156,7 +13366,7 @@ data GiftsForResale
 -- | Describes gifts available for resale
 GiftsForResale :: Maybe Int -> Maybe [GiftForResale] -> Maybe [UpgradedGiftModelCount] -> Maybe [UpgradedGiftSymbolCount] -> Maybe [UpgradedGiftBackdropCount] -> Maybe Text -> GiftsForResale
 
--- | Total number of gifts found
+-- | Approximate total number of gifts found
 [total_count] :: GiftsForResale -> Maybe Int
 
 -- | The gifts
@@ -15579,6 +15789,41 @@ instance GHC.Classes.Eq TD.Data.CommunityChat.CommunityChat
 instance TD.Lib.Internal.ShortShow TD.Data.CommunityChat.CommunityChat
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityChat.CommunityChat
 
+module TD.Data.CommunityBannedMember
+data CommunityBannedMember
+
+-- | Describes a member banned in a community
+CommunityBannedMember :: Maybe MessageSender -> Maybe Int -> Maybe Int -> CommunityBannedMember
+
+-- | Identifier of the banned member
+[member_id] :: CommunityBannedMember -> Maybe MessageSender
+
+-- | Identifier of the user who banned the member
+[banned_by_user_id] :: CommunityBannedMember -> Maybe Int
+
+-- | Point in time (Unix timestamp) when the member was banned
+[ban_date] :: CommunityBannedMember -> Maybe Int
+instance GHC.Show.Show TD.Data.CommunityBannedMember.CommunityBannedMember
+instance GHC.Classes.Eq TD.Data.CommunityBannedMember.CommunityBannedMember
+instance TD.Lib.Internal.ShortShow TD.Data.CommunityBannedMember.CommunityBannedMember
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityBannedMember.CommunityBannedMember
+
+module TD.Data.CommunityBannedMembers
+data CommunityBannedMembers
+
+-- | Represents a list of members banned in a community
+CommunityBannedMembers :: Maybe Int -> Maybe [CommunityBannedMember] -> CommunityBannedMembers
+
+-- | Approximate total number of banned members found
+[total_count] :: CommunityBannedMembers -> Maybe Int
+
+-- | List of the banned members
+[members] :: CommunityBannedMembers -> Maybe [CommunityBannedMember]
+instance GHC.Show.Show TD.Data.CommunityBannedMembers.CommunityBannedMembers
+instance GHC.Classes.Eq TD.Data.CommunityBannedMembers.CommunityBannedMembers
+instance TD.Lib.Internal.ShortShow TD.Data.CommunityBannedMembers.CommunityBannedMembers
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityBannedMembers.CommunityBannedMembers
+
 module TD.Data.CommunityAdministratorRights
 data CommunityAdministratorRights
 
@@ -15602,10 +15847,12 @@ CommunityAdministratorRights :: Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe 
 
 -- | True, if the administrator can ban or unban community members
 [can_ban_members] :: CommunityAdministratorRights -> Maybe Bool
+defaultCommunityAdministratorRights :: CommunityAdministratorRights
 instance GHC.Show.Show TD.Data.CommunityAdministratorRights.CommunityAdministratorRights
 instance GHC.Classes.Eq TD.Data.CommunityAdministratorRights.CommunityAdministratorRights
 instance TD.Lib.Internal.ShortShow TD.Data.CommunityAdministratorRights.CommunityAdministratorRights
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityAdministratorRights.CommunityAdministratorRights
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.CommunityAdministratorRights.CommunityAdministratorRights
 
 module TD.Data.CommunityMemberStatus
 
@@ -15641,6 +15888,36 @@ instance GHC.Show.Show TD.Data.CommunityMemberStatus.CommunityMemberStatus
 instance GHC.Classes.Eq TD.Data.CommunityMemberStatus.CommunityMemberStatus
 instance TD.Lib.Internal.ShortShow TD.Data.CommunityMemberStatus.CommunityMemberStatus
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityMemberStatus.CommunityMemberStatus
+
+module TD.Data.CommunityAdministrator
+data CommunityAdministrator
+
+-- | Describes an administrator of a community
+CommunityAdministrator :: Maybe Int -> Maybe CommunityMemberStatus -> CommunityAdministrator
+
+-- | Identifier of the user
+[user_id] :: CommunityAdministrator -> Maybe Int
+
+-- | Status of the user in the community; communityMemberStatusCreator or
+--   communityMemberStatusAdministrator
+[status] :: CommunityAdministrator -> Maybe CommunityMemberStatus
+instance GHC.Show.Show TD.Data.CommunityAdministrator.CommunityAdministrator
+instance GHC.Classes.Eq TD.Data.CommunityAdministrator.CommunityAdministrator
+instance TD.Lib.Internal.ShortShow TD.Data.CommunityAdministrator.CommunityAdministrator
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityAdministrator.CommunityAdministrator
+
+module TD.Data.CommunityAdministrators
+data CommunityAdministrators
+
+-- | Represents a list of administrators of a community
+CommunityAdministrators :: Maybe [CommunityAdministrator] -> CommunityAdministrators
+
+-- | List of the administrators
+[administrators] :: CommunityAdministrators -> Maybe [CommunityAdministrator]
+instance GHC.Show.Show TD.Data.CommunityAdministrators.CommunityAdministrators
+instance GHC.Classes.Eq TD.Data.CommunityAdministrators.CommunityAdministrators
+instance TD.Lib.Internal.ShortShow TD.Data.CommunityAdministrators.CommunityAdministrators
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CommunityAdministrators.CommunityAdministrators
 
 module TD.Data.CommunityAddChatRequest
 data CommunityAddChatRequest
@@ -19455,6 +19732,22 @@ instance TD.Lib.Internal.ShortShow TD.Data.CallProblem.CallProblem
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CallProblem.CallProblem
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.CallProblem.CallProblem
 
+module TD.Data.CallPacketRecoveryModel
+data CallPacketRecoveryModel
+
+-- | Describes a model for recovery of lost packets in calls
+CallPacketRecoveryModel :: Maybe Int -> Maybe Document -> CallPacketRecoveryModel
+
+-- | Version of the model
+[version] :: CallPacketRecoveryModel -> Maybe Int
+
+-- | File with the model
+[model] :: CallPacketRecoveryModel -> Maybe Document
+instance GHC.Show.Show TD.Data.CallPacketRecoveryModel.CallPacketRecoveryModel
+instance GHC.Classes.Eq TD.Data.CallPacketRecoveryModel.CallPacketRecoveryModel
+instance TD.Lib.Internal.ShortShow TD.Data.CallPacketRecoveryModel.CallPacketRecoveryModel
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.CallPacketRecoveryModel.CallPacketRecoveryModel
+
 module TD.Data.CallId
 data CallId
 
@@ -21066,6 +21359,36 @@ instance GHC.Classes.Eq TD.Data.BotVerification.BotVerification
 instance TD.Lib.Internal.ShortShow TD.Data.BotVerification.BotVerification
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.BotVerification.BotVerification
 
+module TD.Data.BotProfileWidget
+data BotProfileWidget
+
+-- | Describes a widget that must be shown instead of the bot's profile
+BotProfileWidget :: Maybe Text -> Maybe Text -> Maybe Text -> Maybe Bool -> Maybe Bool -> Maybe Bool -> BotProfileWidget
+
+-- | HTML code of the widget
+[html] :: BotProfileWidget -> Maybe Text
+
+-- | Public data of the widget
+[public_data] :: BotProfileWidget -> Maybe Text
+
+-- | Data of the widget that is specific to the current user
+[chat_data] :: BotProfileWidget -> Maybe Text
+
+-- | True, if the current user has started the bot. If false, then the
+--   widget must be initialized without information about the current user
+--   and their TON wallet, and can_send_queries is always false
+[is_bot_started] :: BotProfileWidget -> Maybe Bool
+
+-- | True, if the widget can send queries to the bot
+[can_send_queries] :: BotProfileWidget -> Maybe Bool
+
+-- | True, if the widget can send queries to the bot in the background
+[can_send_background_queries] :: BotProfileWidget -> Maybe Bool
+instance GHC.Show.Show TD.Data.BotProfileWidget.BotProfileWidget
+instance GHC.Classes.Eq TD.Data.BotProfileWidget.BotProfileWidget
+instance TD.Lib.Internal.ShortShow TD.Data.BotProfileWidget.BotProfileWidget
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.BotProfileWidget.BotProfileWidget
+
 module TD.Data.BotMenuButton
 data BotMenuButton
 
@@ -22236,7 +22559,8 @@ AuthorizationStateWaitOtherDeviceConfirmation :: Maybe Text -> AuthorizationStat
 --   registerUser to accept the terms of service and provide the data
 AuthorizationStateWaitRegistration :: Maybe TermsOfService -> AuthorizationState
 
--- | Telegram terms of service
+-- | Telegram terms of service; may be null if there are no terms of
+--   service to accept
 [terms_of_service] :: AuthorizationState -> Maybe TermsOfService
 
 -- | The user has been authorized, but needs to enter a 2-step verification
@@ -25549,7 +25873,7 @@ module TD.Data.BotInfo
 data BotInfo
 
 -- | Contains information about a bot
-BotInfo :: Maybe Text -> Maybe Text -> Maybe Photo -> Maybe Animation -> Maybe Int -> Maybe BotMenuButton -> Maybe [BotCommand] -> Maybe Text -> Maybe ChatAdministratorRights -> Maybe ChatAdministratorRights -> Maybe AffiliateProgramInfo -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe BotVerificationParameters -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe InternalLinkType -> Maybe InternalLinkType -> Maybe InternalLinkType -> Maybe InternalLinkType -> BotInfo
+BotInfo :: Maybe Text -> Maybe Text -> Maybe Photo -> Maybe Animation -> Maybe Int -> Maybe BotMenuButton -> Maybe [BotCommand] -> Maybe Text -> Maybe ChatAdministratorRights -> Maybe ChatAdministratorRights -> Maybe AffiliateProgramInfo -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe BotVerificationParameters -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe BotProfileWidget -> Maybe InternalLinkType -> Maybe InternalLinkType -> Maybe InternalLinkType -> Maybe InternalLinkType -> BotInfo
 
 -- | The text that is shown on the bot's profile page and is sent together
 --   with the link when users share the bot
@@ -25619,6 +25943,10 @@ BotInfo :: Maybe Text -> Maybe Text -> Maybe Photo -> Maybe Animation -> Maybe I
 
 -- | True, if the bot has media previews
 [has_media_previews] :: BotInfo -> Maybe Bool
+
+-- | Widget that must be shown instead of the bot's profile; may be null if
+--   none
+[profile_widget] :: BotInfo -> Maybe BotProfileWidget
 
 -- | The internal link that can be used to edit bot commands; may be null
 [edit_commands_link] :: BotInfo -> Maybe InternalLinkType
@@ -28133,7 +28461,8 @@ data SponsoredMessage
 SponsoredMessage :: Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe MessageContent -> Maybe AdvertisementSponsor -> Maybe Text -> Maybe Text -> Maybe Int -> Maybe Int -> Maybe Text -> SponsoredMessage
 
 -- | Message identifier; unique for the chat to which the sponsored message
---   belongs among both ordinary and sponsored messages
+--   belongs among both ordinary and sponsored messages, or unique among
+--   all sponsored messages from the newsfeed
 [message_id] :: SponsoredMessage -> Maybe Int
 
 -- | True, if the message needs to be labeled as "recommended" instead of
@@ -28141,7 +28470,7 @@ SponsoredMessage :: Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe MessageConten
 [is_recommended] :: SponsoredMessage -> Maybe Bool
 
 -- | True, if the message can be reported to Telegram moderators through
---   reportChatSponsoredMessage
+--   reportChatSponsoredMessage or reportNewsfeedSponsoredMessage
 [can_be_reported] :: SponsoredMessage -> Maybe Bool
 
 -- | Content of the message. Currently, can only be of the types
@@ -28192,6 +28521,28 @@ instance GHC.Show.Show TD.Data.SponsoredMessages.SponsoredMessages
 instance GHC.Classes.Eq TD.Data.SponsoredMessages.SponsoredMessages
 instance TD.Lib.Internal.ShortShow TD.Data.SponsoredMessages.SponsoredMessages
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SponsoredMessages.SponsoredMessages
+
+module TD.Data.NewsfeedSponsoredMessages
+data NewsfeedSponsoredMessages
+
+-- | Contains a list of sponsored messages to be shown in the newsfeed
+NewsfeedSponsoredMessages :: Maybe [SponsoredMessage] -> Maybe Int -> Maybe Int -> NewsfeedSponsoredMessages
+
+-- | List of sponsored messages
+[messages] :: NewsfeedSponsoredMessages -> Maybe [SponsoredMessage]
+
+-- | The minimum number of messages from the newsfeed to be shown before
+--   the first sponsored message
+[messages_before_first] :: NewsfeedSponsoredMessages -> Maybe Int
+
+-- | The minimum number of messages from the newsfeed to be shown between
+--   sponsored messages. Sponsored messages must be shown at least two
+--   screens apart
+[messages_between] :: NewsfeedSponsoredMessages -> Maybe Int
+instance GHC.Show.Show TD.Data.NewsfeedSponsoredMessages.NewsfeedSponsoredMessages
+instance GHC.Classes.Eq TD.Data.NewsfeedSponsoredMessages.NewsfeedSponsoredMessages
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedSponsoredMessages.NewsfeedSponsoredMessages
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedSponsoredMessages.NewsfeedSponsoredMessages
 
 module TD.Data.QuickReplyMessage
 data QuickReplyMessage
@@ -28782,6 +29133,58 @@ instance GHC.Show.Show TD.Data.NotificationGroup.NotificationGroup
 instance GHC.Classes.Eq TD.Data.NotificationGroup.NotificationGroup
 instance TD.Lib.Internal.ShortShow TD.Data.NotificationGroup.NotificationGroup
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NotificationGroup.NotificationGroup
+
+module TD.Data.NewsfeedItem
+
+-- | Describes an item in the list of recommended messages from the
+--   newsfeed
+data NewsfeedItem
+
+-- | A message
+NewsfeedItemMessage :: Maybe Message -> Maybe Int -> NewsfeedItem
+
+-- | The message
+[message] :: NewsfeedItem -> Maybe Message
+
+-- | 1-based rank of the message in the list of recommended messages
+[recommendation_rank] :: NewsfeedItem -> Maybe Int
+
+-- | An album of messages
+NewsfeedItemMessageAlbum :: Maybe [Message] -> Maybe Int -> NewsfeedItem
+
+-- | The messages in the album in the order of increasing message
+--   identifiers
+[messages] :: NewsfeedItem -> Maybe [Message]
+
+-- | 1-based rank of the first message of the album in the list of
+--   recommended messages; the other messages of the album have consecutive
+--   ranks
+[first_recommendation_rank] :: NewsfeedItem -> Maybe Int
+
+-- | A block for choosing interest categories of the user. Use
+--   getNewsfeedInterestCategories to get the list of available interest
+--   categories
+NewsfeedItemInterestCategories :: NewsfeedItem
+instance GHC.Show.Show TD.Data.NewsfeedItem.NewsfeedItem
+instance GHC.Classes.Eq TD.Data.NewsfeedItem.NewsfeedItem
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedItem.NewsfeedItem
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedItem.NewsfeedItem
+
+module TD.Data.NewsfeedRecommendations
+data NewsfeedRecommendations
+
+-- | Contains a list of recommended messages from the newsfeed
+NewsfeedRecommendations :: Maybe Int -> Maybe [NewsfeedItem] -> NewsfeedRecommendations
+
+-- | Unique identifier of the list of recommendations
+[recommendation_id] :: NewsfeedRecommendations -> Maybe Int
+
+-- | The list of recommended items
+[items] :: NewsfeedRecommendations -> Maybe [NewsfeedItem]
+instance GHC.Show.Show TD.Data.NewsfeedRecommendations.NewsfeedRecommendations
+instance GHC.Classes.Eq TD.Data.NewsfeedRecommendations.NewsfeedRecommendations
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedRecommendations.NewsfeedRecommendations
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedRecommendations.NewsfeedRecommendations
 
 module TD.Data.Messages
 data Messages
@@ -29962,7 +30365,7 @@ data Supergroup
 
 -- | Represents a supergroup or channel with zero or more members
 --   (subscribers in the case of channels)
-Supergroup :: Maybe Int -> Maybe Usernames -> Maybe Int -> Maybe ChatMemberStatus -> Maybe Int -> Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe VerificationStatus -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe RestrictionInfo -> Maybe Int -> Maybe ActiveStoryState -> Supergroup
+Supergroup :: Maybe Int -> Maybe Usernames -> Maybe Int -> Maybe ChatMemberStatus -> Maybe Int -> Maybe Int -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe VerificationStatus -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe RestrictionInfo -> Maybe Int -> Maybe ActiveStoryState -> Supergroup
 
 -- | Supergroup or channel identifier
 [_id] :: Supergroup -> Maybe Int
@@ -30011,6 +30414,11 @@ Supergroup :: Maybe Int -> Maybe Usernames -> Maybe Int -> Maybe ChatMemberStatu
 -- | True, if messages sent to the channel have information about the
 --   sender user. This field is only applicable to channels
 [show_message_sender] :: Supergroup -> Maybe Bool
+
+-- | True, if the channel isn't shown in chat lists because the current
+--   user joined it only for the newsfeed. This field is only applicable to
+--   channels
+[is_hidden_from_chat_lists] :: Supergroup -> Maybe Bool
 
 -- | True, if users need to join the supergroup before they can send
 --   messages. May be false only for discussion supergroups and channel
@@ -30212,7 +30620,7 @@ module TD.Data.Chat
 data Chat
 
 -- | A chat; can be a private chat, basic group, supergroup, or secret chat
-Chat :: Maybe Int -> Maybe ChatType -> Maybe Text -> Maybe ChatPhotoInfo -> Maybe Int -> Maybe Int -> Maybe UpgradedGiftColors -> Maybe Int -> Maybe Int -> Maybe ChatPermissions -> Maybe Message -> Maybe [ChatPosition] -> Maybe [ChatList] -> Maybe MessageSender -> Maybe BlockList -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe ChatNotificationSettings -> Maybe ChatAvailableReactions -> Maybe Int -> Maybe EmojiStatus -> Maybe ChatBackground -> Maybe ChatTheme -> Maybe ChatActionBar -> Maybe BusinessBotManageBar -> Maybe VideoChat -> Maybe ChatJoinRequestsInfo -> Maybe Int -> Maybe DraftMessage -> Maybe TextCompositionParameters -> Maybe Text -> Chat
+Chat :: Maybe Int -> Maybe ChatType -> Maybe Text -> Maybe ChatPhotoInfo -> Maybe Int -> Maybe Int -> Maybe UpgradedGiftColors -> Maybe Int -> Maybe Int -> Maybe ChatPermissions -> Maybe Message -> Maybe [ChatPosition] -> Maybe [ChatList] -> Maybe MessageSender -> Maybe BlockList -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe ChatNotificationSettings -> Maybe ChatAvailableReactions -> Maybe Int -> Maybe EmojiStatus -> Maybe ChatBackground -> Maybe ChatTheme -> Maybe ChatActionBar -> Maybe BusinessBotManageBar -> Maybe VideoChat -> Maybe ChatJoinRequestsInfo -> Maybe Int -> Maybe DraftMessage -> Maybe TextCompositionParameters -> Maybe Text -> Chat
 
 -- | Chat unique identifier
 [_id] :: Chat -> Maybe Int
@@ -30277,6 +30685,10 @@ Chat :: Maybe Int -> Maybe ChatType -> Maybe Text -> Maybe ChatPhotoInfo -> Mayb
 
 -- | True, if the chat is marked as unread
 [is_marked_as_unread] :: Chat -> Maybe Bool
+
+-- | True, if the chat was automatically marked as spam. The mark can be
+--   removed using markChatAsNotSpam
+[is_marked_as_spam] :: Chat -> Maybe Bool
 
 -- | True, if the chat is a forum supergroup that must be shown in the
 --   "View as topics" mode, or the Saved Messages chat that must be shown
@@ -30453,8 +30865,7 @@ UserFullInfo :: Maybe ChatPhoto -> Maybe ChatPhoto -> Maybe ChatPhoto -> Maybe I
 --   list of user photos
 [public_photo] :: UserFullInfo -> Maybe ChatPhoto
 
--- | Identifier of the community to which the chat with the bot was added;
---   for bots only
+-- | Identifier of the community to which the bot was added; 0 if none
 [community_id] :: UserFullInfo -> Maybe Int
 
 -- | Block list to which the user is added; may be null if none
@@ -30776,7 +31187,7 @@ UpdateMessageFactCheck :: Maybe Int -> Maybe Int -> Maybe FactCheck -> Update
 -- | A temporary message identifier
 [message_id] :: Update -> Maybe Int
 
--- | The new fact-check
+-- | The new fact-check; may be null if none
 [fact_check] :: Update -> Maybe FactCheck
 
 -- | Information about the suggested post of a message was changed
@@ -30788,7 +31199,8 @@ UpdateMessageSuggestedPostInfo :: Maybe Int -> Maybe Int -> Maybe SuggestedPostI
 -- | A temporary message identifier
 [message_id] :: Update -> Maybe Int
 
--- | The new information about the suggested post
+-- | The new information about the suggested post; may be null if the
+--   message is no longer a suggested post
 [suggested_post_info] :: Update -> Maybe SuggestedPostInfo
 
 -- | A message with a live location was viewed. When the update is
@@ -31137,6 +31549,15 @@ UpdateChatIsMarkedAsUnread :: Maybe Int -> Maybe Bool -> Update
 -- | New value of is_marked_as_unread
 [is_marked_as_unread] :: Update -> Maybe Bool
 
+-- | A chat was automatically marked as spam or the mark was removed
+UpdateChatIsMarkedAsSpam :: Maybe Int -> Maybe Bool -> Update
+
+-- | The chat identifier of the sent message
+[chat_id] :: Update -> Maybe Int
+
+-- | New value of is_marked_as_spam
+[is_marked_as_spam] :: Update -> Maybe Bool
+
 -- | A chat's default appearance has changed
 UpdateChatViewAsTopics :: Maybe Int -> Maybe Bool -> Update
 
@@ -31184,6 +31605,16 @@ UpdateChatFolders :: Maybe [ChatFolderInfo] -> Maybe Int -> Maybe Bool -> Update
 
 -- | True, if folder tags are enabled
 [are_tags_enabled] :: Update -> Maybe Bool
+
+-- | The position of the last read message in the newsfeed has changed
+UpdateNewsfeedReadPosition :: Maybe Int -> Maybe NewsfeedPosition -> Update
+
+-- | Identifier of the chat folder to which the newsfeed belongs; 0 for the
+--   newsfeed of all joined channels
+[chat_folder_id] :: Update -> Maybe Int
+
+-- | The new position of the last read message
+[read_position] :: Update -> Maybe NewsfeedPosition
 
 -- | The number of online group members has changed. This update with a
 --   non-zero number of online group members is sent only for currently
@@ -32653,6 +33084,24 @@ UpdateNewWidgetCopyQuery :: Maybe Int -> Maybe Int -> Maybe WidgetQueryType -> M
 -- | TON wallet card of the user who sent the query; may be null if none
 [wallet_card] :: Update -> Maybe TonWalletCard
 
+-- | A new incoming query from the profile widget of the bot; for bots only
+UpdateNewBotProfileWidgetQuery :: Maybe Int -> Maybe Int -> Maybe WidgetQueryType -> Maybe ByteString -> Maybe TonWalletCard -> Update
+
+-- | Unique query identifier
+[_id] :: Update -> Maybe Int
+
+-- | Identifier of the user who sent the query
+[sender_user_id] :: Update -> Maybe Int
+
+-- | Type of the query
+[query_type] :: Update -> Maybe WidgetQueryType
+
+-- | The data
+[_data] :: Update -> Maybe ByteString
+
+-- | TON wallet card of the user who sent the query; may be null if none
+[wallet_card] :: Update -> Maybe TonWalletCard
+
 -- | A new incoming shipping query; for bots only. Only for invoices with a
 --   flexible price
 UpdateNewShippingQuery :: Maybe Int -> Maybe Int -> Maybe Text -> Maybe Address -> Update
@@ -32924,6 +33373,7 @@ BusinessFeatures :: BusinessFeatures -> GeneralResult
 BusinessMessage :: BusinessMessage -> GeneralResult
 BusinessMessages :: BusinessMessages -> GeneralResult
 CallId :: CallId -> GeneralResult
+CallPacketRecoveryModel :: CallPacketRecoveryModel -> GeneralResult
 CallbackQueryAnswer :: CallbackQueryAnswer -> GeneralResult
 CanPostStoryResult :: CanPostStoryResult -> GeneralResult
 CanSendGiftResult :: CanSendGiftResult -> GeneralResult
@@ -32967,6 +33417,8 @@ CheckStickerSetNameResult :: CheckStickerSetNameResult -> GeneralResult
 CollectibleItemInfo :: CollectibleItemInfo -> GeneralResult
 Communities :: Communities -> GeneralResult
 CommunityAddChatRequests :: CommunityAddChatRequests -> GeneralResult
+CommunityAdministrators :: CommunityAdministrators -> GeneralResult
+CommunityBannedMembers :: CommunityBannedMembers -> GeneralResult
 CommunityFullInfo :: CommunityFullInfo -> GeneralResult
 CommunityId :: CommunityId -> GeneralResult
 CommunityMemberChats :: CommunityMemberChats -> GeneralResult
@@ -33072,6 +33524,9 @@ MessageViewers :: MessageViewers -> GeneralResult
 Messages :: Messages -> GeneralResult
 NetworkStatistics :: NetworkStatistics -> GeneralResult
 NewChatPrivacySettings :: NewChatPrivacySettings -> GeneralResult
+NewsfeedInterestCategories :: NewsfeedInterestCategories -> GeneralResult
+NewsfeedRecommendations :: NewsfeedRecommendations -> GeneralResult
+NewsfeedSponsoredMessages :: NewsfeedSponsoredMessages -> GeneralResult
 NotificationSound :: NotificationSound -> GeneralResult
 NotificationSounds :: NotificationSounds -> GeneralResult
 OauthLinkInfo :: OauthLinkInfo -> GeneralResult
@@ -33183,6 +33638,8 @@ TonTransactions :: TonTransactions -> GeneralResult
 TonWalletCard :: TonWalletCard -> GeneralResult
 TonWalletOwnershipProofChallenge :: TonWalletOwnershipProofChallenge -> GeneralResult
 TonWalletSecretPhrase :: TonWalletSecretPhrase -> GeneralResult
+TonWalletStakingInfo :: TonWalletStakingInfo -> GeneralResult
+TonWalletStakingTransaction :: TonWalletStakingTransaction -> GeneralResult
 TonWalletTransaction :: TonWalletTransaction -> GeneralResult
 TonWalletTransactions :: TonWalletTransactions -> GeneralResult
 TonWalletTransferResult :: TonWalletTransferResult -> GeneralResult
@@ -35401,6 +35858,30 @@ instance GHC.Show.Show TD.Query.ClickChatSponsoredMessage.ClickChatSponsoredMess
 instance GHC.Classes.Eq TD.Query.ClickChatSponsoredMessage.ClickChatSponsoredMessage
 instance TD.Lib.Internal.ShortShow TD.Query.ClickChatSponsoredMessage.ClickChatSponsoredMessage
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ClickChatSponsoredMessage.ClickChatSponsoredMessage
+
+module TD.Query.ClickNewsfeedSponsoredMessage
+
+-- | Informs TDLib that the user opened the sponsored chat from a sponsored
+--   message in the newsfeed via the button, the name, the chat photo, a
+--   mention in the sponsored message text, or the media in the sponsored
+--   message. Returns <a>Ok</a>
+data ClickNewsfeedSponsoredMessage
+ClickNewsfeedSponsoredMessage :: Maybe Int -> Maybe Bool -> Maybe Bool -> ClickNewsfeedSponsoredMessage
+
+-- | Identifier of the sponsored message
+[message_id] :: ClickNewsfeedSponsoredMessage -> Maybe Int
+
+-- | Pass true if the media was clicked in the sponsored message
+[is_media_click] :: ClickNewsfeedSponsoredMessage -> Maybe Bool
+
+-- | Pass true if the user expanded the video from the sponsored message
+--   fullscreen before the click
+[from_fullscreen] :: ClickNewsfeedSponsoredMessage -> Maybe Bool
+defaultClickNewsfeedSponsoredMessage :: ClickNewsfeedSponsoredMessage
+instance GHC.Show.Show TD.Query.ClickNewsfeedSponsoredMessage.ClickNewsfeedSponsoredMessage
+instance GHC.Classes.Eq TD.Query.ClickNewsfeedSponsoredMessage.ClickNewsfeedSponsoredMessage
+instance TD.Lib.Internal.ShortShow TD.Query.ClickNewsfeedSponsoredMessage.ClickNewsfeedSponsoredMessage
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ClickNewsfeedSponsoredMessage.ClickNewsfeedSponsoredMessage
 
 module TD.Query.ClickPremiumSubscriptionButton
 
@@ -37644,6 +38125,43 @@ instance GHC.Classes.Eq TD.Query.EditBotMediaPreview.EditBotMediaPreview
 instance TD.Lib.Internal.ShortShow TD.Query.EditBotMediaPreview.EditBotMediaPreview
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.EditBotMediaPreview.EditBotMediaPreview
 
+module TD.Query.EditBotProfileWidgetChatData
+
+-- | Edits data of the profile widget of the bot that is specific to a
+--   user; for bots only. Returns <a>Ok</a>
+data EditBotProfileWidgetChatData
+EditBotProfileWidgetChatData :: Maybe Int -> Maybe Text -> EditBotProfileWidgetChatData
+
+-- | Identifier of the user
+[user_id] :: EditBotProfileWidgetChatData -> Maybe Int
+
+-- | New data of the widget that is specific to the user
+[chat_data] :: EditBotProfileWidgetChatData -> Maybe Text
+defaultEditBotProfileWidgetChatData :: EditBotProfileWidgetChatData
+instance GHC.Show.Show TD.Query.EditBotProfileWidgetChatData.EditBotProfileWidgetChatData
+instance GHC.Classes.Eq TD.Query.EditBotProfileWidgetChatData.EditBotProfileWidgetChatData
+instance TD.Lib.Internal.ShortShow TD.Query.EditBotProfileWidgetChatData.EditBotProfileWidgetChatData
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.EditBotProfileWidgetChatData.EditBotProfileWidgetChatData
+
+module TD.Query.EditBotProfileWidgetData
+
+-- | Edits public data of the profile widget of the bot; for bots only.
+--   Returns <a>Ok</a>
+data EditBotProfileWidgetData
+EditBotProfileWidgetData :: Maybe Text -> Maybe Int -> EditBotProfileWidgetData
+
+-- | New public data of the widget
+[public_data] :: EditBotProfileWidgetData -> Maybe Text
+
+-- | Time during which the public data can be cached, in seconds; 5-3600.
+--   Pass 0 to keep the current value, which is 30 by default
+[cache_time] :: EditBotProfileWidgetData -> Maybe Int
+defaultEditBotProfileWidgetData :: EditBotProfileWidgetData
+instance GHC.Show.Show TD.Query.EditBotProfileWidgetData.EditBotProfileWidgetData
+instance GHC.Classes.Eq TD.Query.EditBotProfileWidgetData.EditBotProfileWidgetData
+instance TD.Lib.Internal.ShortShow TD.Query.EditBotProfileWidgetData.EditBotProfileWidgetData
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.EditBotProfileWidgetData.EditBotProfileWidgetData
+
 module TD.Query.EditBusinessChatLink
 
 -- | Edits a business chat link of the current account. Requires a Telegram
@@ -39345,6 +39863,43 @@ instance GHC.Classes.Eq TD.Query.GetBotName.GetBotName
 instance TD.Lib.Internal.ShortShow TD.Query.GetBotName.GetBotName
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetBotName.GetBotName
 
+module TD.Query.GetBotProfileWidgetPublicData
+
+-- | Returns the current public data of the profile widget of a bot. Must
+--   be called only if the widget is visible on the screen and asked to
+--   poll its public data. Returns <a>WidgetPublicData</a>
+data GetBotProfileWidgetPublicData
+GetBotProfileWidgetPublicData :: Maybe Int -> GetBotProfileWidgetPublicData
+
+-- | Identifier of the bot
+[bot_user_id] :: GetBotProfileWidgetPublicData -> Maybe Int
+instance GHC.Show.Show TD.Query.GetBotProfileWidgetPublicData.GetBotProfileWidgetPublicData
+instance GHC.Classes.Eq TD.Query.GetBotProfileWidgetPublicData.GetBotProfileWidgetPublicData
+instance TD.Lib.Internal.ShortShow TD.Query.GetBotProfileWidgetPublicData.GetBotProfileWidgetPublicData
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetBotProfileWidgetPublicData.GetBotProfileWidgetPublicData
+
+module TD.Query.GetBotProfileWidgetQueryAnswer
+
+-- | Sends a profile widget query to a bot and returns an answer. Returns
+--   an error with code 502 if the bot fails to answer the query before the
+--   query timeout expires. Returns <a>WidgetQueryAnswer</a>
+data GetBotProfileWidgetQueryAnswer
+GetBotProfileWidgetQueryAnswer :: Maybe Int -> Maybe WidgetQueryType -> Maybe ByteString -> GetBotProfileWidgetQueryAnswer
+
+-- | Identifier of the bot
+[bot_user_id] :: GetBotProfileWidgetQueryAnswer -> Maybe Int
+
+-- | Type of the query
+[query_type] :: GetBotProfileWidgetQueryAnswer -> Maybe WidgetQueryType
+
+-- | Data of the query
+[_data] :: GetBotProfileWidgetQueryAnswer -> Maybe ByteString
+defaultGetBotProfileWidgetQueryAnswer :: GetBotProfileWidgetQueryAnswer
+instance GHC.Show.Show TD.Query.GetBotProfileWidgetQueryAnswer.GetBotProfileWidgetQueryAnswer
+instance GHC.Classes.Eq TD.Query.GetBotProfileWidgetQueryAnswer.GetBotProfileWidgetQueryAnswer
+instance TD.Lib.Internal.ShortShow TD.Query.GetBotProfileWidgetQueryAnswer.GetBotProfileWidgetQueryAnswer
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetBotProfileWidgetQueryAnswer.GetBotProfileWidgetQueryAnswer
+
 module TD.Query.GetBotSimilarBotCount
 
 -- | Returns the approximate number of bots similar to the given bot.
@@ -39456,6 +40011,21 @@ instance GHC.Show.Show TD.Query.GetBusinessFeatures.GetBusinessFeatures
 instance GHC.Classes.Eq TD.Query.GetBusinessFeatures.GetBusinessFeatures
 instance TD.Lib.Internal.ShortShow TD.Query.GetBusinessFeatures.GetBusinessFeatures
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetBusinessFeatures.GetBusinessFeatures
+
+module TD.Query.GetCallPacketRecoveryModel
+
+-- | Returns a model for recovery of lost packets in calls. Returns
+--   <a>CallPacketRecoveryModel</a>
+data GetCallPacketRecoveryModel
+GetCallPacketRecoveryModel :: Maybe Int -> GetCallPacketRecoveryModel
+
+-- | Version of the model supported by the application; currently, 1 can be
+--   passed
+[version] :: GetCallPacketRecoveryModel -> Maybe Int
+instance GHC.Show.Show TD.Query.GetCallPacketRecoveryModel.GetCallPacketRecoveryModel
+instance GHC.Classes.Eq TD.Query.GetCallPacketRecoveryModel.GetCallPacketRecoveryModel
+instance TD.Lib.Internal.ShortShow TD.Query.GetCallPacketRecoveryModel.GetCallPacketRecoveryModel
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetCallPacketRecoveryModel.GetCallPacketRecoveryModel
 
 module TD.Query.GetCallbackQueryAnswer
 
@@ -40604,6 +41174,46 @@ instance GHC.Show.Show TD.Query.GetCommunityAddChatRequests.GetCommunityAddChatR
 instance GHC.Classes.Eq TD.Query.GetCommunityAddChatRequests.GetCommunityAddChatRequests
 instance TD.Lib.Internal.ShortShow TD.Query.GetCommunityAddChatRequests.GetCommunityAddChatRequests
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetCommunityAddChatRequests.GetCommunityAddChatRequests
+
+module TD.Query.GetCommunityAdministrators
+
+-- | Returns the list of administrators of a community; requires
+--   administrator privileges in the community. Returns
+--   <a>CommunityAdministrators</a>
+data GetCommunityAdministrators
+GetCommunityAdministrators :: Maybe Int -> GetCommunityAdministrators
+
+-- | Identifier of the community
+[community_id] :: GetCommunityAdministrators -> Maybe Int
+instance GHC.Show.Show TD.Query.GetCommunityAdministrators.GetCommunityAdministrators
+instance GHC.Classes.Eq TD.Query.GetCommunityAdministrators.GetCommunityAdministrators
+instance TD.Lib.Internal.ShortShow TD.Query.GetCommunityAdministrators.GetCommunityAdministrators
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetCommunityAdministrators.GetCommunityAdministrators
+
+module TD.Query.GetCommunityBannedMembers
+
+-- | Returns members banned in a community; requires can_ban_members
+--   administrator right in the community. Returns
+--   <a>CommunityBannedMembers</a>
+data GetCommunityBannedMembers
+GetCommunityBannedMembers :: Maybe Int -> Maybe Text -> Maybe Int -> Maybe Int -> GetCommunityBannedMembers
+
+-- | Identifier of the community
+[community_id] :: GetCommunityBannedMembers -> Maybe Int
+
+-- | Query to search for
+[query] :: GetCommunityBannedMembers -> Maybe Text
+
+-- | Number of members to skip
+[offset] :: GetCommunityBannedMembers -> Maybe Int
+
+-- | The maximum number of members to be returned; up to 200
+[limit] :: GetCommunityBannedMembers -> Maybe Int
+defaultGetCommunityBannedMembers :: GetCommunityBannedMembers
+instance GHC.Show.Show TD.Query.GetCommunityBannedMembers.GetCommunityBannedMembers
+instance GHC.Classes.Eq TD.Query.GetCommunityBannedMembers.GetCommunityBannedMembers
+instance TD.Lib.Internal.ShortShow TD.Query.GetCommunityBannedMembers.GetCommunityBannedMembers
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetCommunityBannedMembers.GetCommunityBannedMembers
 
 module TD.Query.GetCommunityFullInfo
 
@@ -42826,6 +43436,81 @@ instance GHC.Classes.Eq TD.Query.GetNewChatPrivacySettings.GetNewChatPrivacySett
 instance TD.Lib.Internal.ShortShow TD.Query.GetNewChatPrivacySettings.GetNewChatPrivacySettings
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewChatPrivacySettings.GetNewChatPrivacySettings
 
+module TD.Query.GetNewsfeed
+
+-- | Returns messages from the newsfeed in reverse chronological order. The
+--   newsfeed contains messages from all channels joined by the current
+--   user, including the channels hidden from chat lists, or only from the
+--   channels in a chat folder. Can be used only if
+--   getOption("is_newsfeed_available"). If
+--   getOption("need_premium_for_newsfeed"), then the method can be used
+--   only by Telegram Premium users. Returns <a>Messages</a>
+data GetNewsfeed
+GetNewsfeed :: Maybe Int -> Maybe NewsfeedPosition -> Maybe Bool -> Maybe Int -> Maybe Int -> GetNewsfeed
+
+-- | Identifier of the chat folder from whose channels messages must be
+--   returned; pass 0 to get messages from all joined channels
+[chat_folder_id] :: GetNewsfeed -> Maybe Int
+
+-- | Position of the message starting from which messages must be returned;
+--   pass null to get results from the newest message. Ignored if
+--   from_read_position is true
+[from_position] :: GetNewsfeed -> Maybe NewsfeedPosition
+
+-- | Pass true to get results starting from the position of the last read
+--   message
+[from_read_position] :: GetNewsfeed -> Maybe Bool
+
+-- | Specify 0 to get results from exactly the specified position or a
+--   negative number from -99 to -1 to get additionally -offset newer
+--   messages
+[offset] :: GetNewsfeed -> Maybe Int
+
+-- | The maximum number of messages to be returned; must be positive and
+--   can't be greater than 100. If the offset is negative, then the limit
+--   must be greater than or equal to -offset. For optimal performance, the
+--   number of returned messages is chosen by the server and can be smaller
+--   than the specified limit
+[limit] :: GetNewsfeed -> Maybe Int
+defaultGetNewsfeed :: GetNewsfeed
+instance GHC.Show.Show TD.Query.GetNewsfeed.GetNewsfeed
+instance GHC.Classes.Eq TD.Query.GetNewsfeed.GetNewsfeed
+instance TD.Lib.Internal.ShortShow TD.Query.GetNewsfeed.GetNewsfeed
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewsfeed.GetNewsfeed
+
+module TD.Query.GetNewsfeedInterestCategories
+
+-- | Returns the list of interest categories, which are used to recommend
+--   messages for the newsfeed, and the categories chosen by the current
+--   user. Returns <a>NewsfeedInterestCategories</a>
+data GetNewsfeedInterestCategories
+GetNewsfeedInterestCategories :: GetNewsfeedInterestCategories
+instance GHC.Show.Show TD.Query.GetNewsfeedInterestCategories.GetNewsfeedInterestCategories
+instance GHC.Classes.Eq TD.Query.GetNewsfeedInterestCategories.GetNewsfeedInterestCategories
+instance TD.Lib.Internal.ShortShow TD.Query.GetNewsfeedInterestCategories.GetNewsfeedInterestCategories
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewsfeedInterestCategories.GetNewsfeedInterestCategories
+
+module TD.Query.GetNewsfeedSponsoredMessages
+
+-- | Returns sponsored messages to be shown in the newsfeed. If all
+--   received sponsored messages were shown, then the method must be called
+--   again to receive more sponsored messages. If no sponsored messages
+--   were received, then the method must not be called again until the
+--   newsfeed is reopened. If no sponsored message was shown before the end
+--   of the newsfeed, then the first one must be shown after the last
+--   message. Returns <a>NewsfeedSponsoredMessages</a>
+data GetNewsfeedSponsoredMessages
+GetNewsfeedSponsoredMessages :: Maybe Bool -> GetNewsfeedSponsoredMessages
+
+-- | Pass true to get sponsored messages for the newsfeed returned by
+--   getRecommendedNewsfeed; pass false to get them for the newsfeed
+--   returned by getNewsfeed
+[for_recommendations] :: GetNewsfeedSponsoredMessages -> Maybe Bool
+instance GHC.Show.Show TD.Query.GetNewsfeedSponsoredMessages.GetNewsfeedSponsoredMessages
+instance GHC.Classes.Eq TD.Query.GetNewsfeedSponsoredMessages.GetNewsfeedSponsoredMessages
+instance TD.Lib.Internal.ShortShow TD.Query.GetNewsfeedSponsoredMessages.GetNewsfeedSponsoredMessages
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewsfeedSponsoredMessages.GetNewsfeedSponsoredMessages
+
 module TD.Query.GetOauthLinkInfo
 
 -- | Returns information about an OAuth deep link. Use
@@ -43665,6 +44350,27 @@ instance GHC.Classes.Eq TD.Query.GetRecommendedChats.GetRecommendedChats
 instance TD.Lib.Internal.ShortShow TD.Query.GetRecommendedChats.GetRecommendedChats
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetRecommendedChats.GetRecommendedChats
 
+module TD.Query.GetRecommendedNewsfeed
+
+-- | Returns recommended messages from channels for the newsfeed. Can be
+--   used only if getOption("is_newsfeed_available"). If
+--   getOption("need_premium_for_newsfeed"), then the method can be used
+--   only by Telegram Premium users. Returns <a>NewsfeedRecommendations</a>
+data GetRecommendedNewsfeed
+GetRecommendedNewsfeed :: Maybe Int -> Maybe Bool -> GetRecommendedNewsfeed
+
+-- | The maximum number of messages to be returned; 1-200
+[limit] :: GetRecommendedNewsfeed -> Maybe Int
+
+-- | Pass true if the user explicitly requested to refresh the
+--   recommendations
+[refresh] :: GetRecommendedNewsfeed -> Maybe Bool
+defaultGetRecommendedNewsfeed :: GetRecommendedNewsfeed
+instance GHC.Show.Show TD.Query.GetRecommendedNewsfeed.GetRecommendedNewsfeed
+instance GHC.Classes.Eq TD.Query.GetRecommendedNewsfeed.GetRecommendedNewsfeed
+instance TD.Lib.Internal.ShortShow TD.Query.GetRecommendedNewsfeed.GetRecommendedNewsfeed
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetRecommendedNewsfeed.GetRecommendedNewsfeed
+
 module TD.Query.GetRecoveryEmailAddress
 
 -- | Returns a 2-step verification recovery email address that was
@@ -43938,8 +44644,9 @@ module TD.Query.GetSpeechRecognitionModels
 --   request fails or no models are returned, then built-in models or
 --   recognizeSpeech must be used instead. The method is supposed to be
 --   called after an application update, before the first on-device speech
---   recognition, and from application settings. Returns
---   <a>SpeechRecognitionModels</a>
+--   recognition, and from application settings. On-device speech
+--   recognition can be used only if getOption("can_recognize_speech") is
+--   true. Returns <a>SpeechRecognitionModels</a>
 data GetSpeechRecognitionModels
 GetSpeechRecognitionModels :: Maybe Int -> GetSpeechRecognitionModels
 
@@ -44851,6 +45558,45 @@ instance GHC.Classes.Eq TD.Query.GetTonWalletSecretPhrase.GetTonWalletSecretPhra
 instance TD.Lib.Internal.ShortShow TD.Query.GetTonWalletSecretPhrase.GetTonWalletSecretPhrase
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetTonWalletSecretPhrase.GetTonWalletSecretPhrase
 
+module TD.Query.GetTonWalletStakeTransaction
+
+-- | Returns a transaction for staking of TON Grams from the TON wallet of
+--   the current user; can be used only if
+--   getOption("can_use_ton_wallet_staking"). The staked amount is
+--   1000000000 less than the amount attached to the transaction; the rest
+--   will be returned to the wallet. Returns
+--   <a>TonWalletStakingTransaction</a>
+data GetTonWalletStakeTransaction
+GetTonWalletStakeTransaction :: Maybe Int -> Maybe Bool -> GetTonWalletStakeTransaction
+
+-- | The amount to be attached to the transaction, in the smallest units of
+--   TON Grams; must be greater than 1000000000. Ignored if stake_all is
+--   true
+[amount] :: GetTonWalletStakeTransaction -> Maybe Int
+
+-- | Pass true to stake the whole balance of the wallet except the amount
+--   reserved for a future withdrawal
+[stake_all] :: GetTonWalletStakeTransaction -> Maybe Bool
+defaultGetTonWalletStakeTransaction :: GetTonWalletStakeTransaction
+instance GHC.Show.Show TD.Query.GetTonWalletStakeTransaction.GetTonWalletStakeTransaction
+instance GHC.Classes.Eq TD.Query.GetTonWalletStakeTransaction.GetTonWalletStakeTransaction
+instance TD.Lib.Internal.ShortShow TD.Query.GetTonWalletStakeTransaction.GetTonWalletStakeTransaction
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetTonWalletStakeTransaction.GetTonWalletStakeTransaction
+
+module TD.Query.GetTonWalletStakingInfo
+
+-- | Returns information about staking of TON Grams from the TON wallet of
+--   the current user; can be used only if
+--   getOption("can_use_ton_wallet_staking"). The information may be up to
+--   2 minutes old. The method must be called again 3-5 seconds after a
+--   staking transaction is sent. Returns <a>TonWalletStakingInfo</a>
+data GetTonWalletStakingInfo
+GetTonWalletStakingInfo :: GetTonWalletStakingInfo
+instance GHC.Show.Show TD.Query.GetTonWalletStakingInfo.GetTonWalletStakingInfo
+instance GHC.Classes.Eq TD.Query.GetTonWalletStakingInfo.GetTonWalletStakingInfo
+instance TD.Lib.Internal.ShortShow TD.Query.GetTonWalletStakingInfo.GetTonWalletStakingInfo
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetTonWalletStakingInfo.GetTonWalletStakingInfo
+
 module TD.Query.GetTonWalletTransaction
 
 -- | Returns a TON wallet transaction by its identifier. Returns
@@ -44904,6 +45650,30 @@ instance GHC.Show.Show TD.Query.GetTonWalletTransactions.GetTonWalletTransaction
 instance GHC.Classes.Eq TD.Query.GetTonWalletTransactions.GetTonWalletTransactions
 instance TD.Lib.Internal.ShortShow TD.Query.GetTonWalletTransactions.GetTonWalletTransactions
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetTonWalletTransactions.GetTonWalletTransactions
+
+module TD.Query.GetTonWalletUnstakeTransaction
+
+-- | Returns a transaction for withdrawal of staked TON Grams to the TON
+--   wallet of the current user; can be used only if
+--   getOption("can_use_ton_wallet_staking"). The withdrawn TON Grams are
+--   either received immediately or added to
+--   tonWalletStakingInfo.pending_amount and received automatically after
+--   the end of the current staking round. Returns
+--   <a>TonWalletStakingTransaction</a>
+data GetTonWalletUnstakeTransaction
+GetTonWalletUnstakeTransaction :: Maybe Int -> Maybe Bool -> GetTonWalletUnstakeTransaction
+
+-- | The amount to withdraw, in the smallest units of TON Grams. Ignored if
+--   withdraw_all is true
+[amount] :: GetTonWalletUnstakeTransaction -> Maybe Int
+
+-- | Pass true to withdraw all staked TON Grams
+[withdraw_all] :: GetTonWalletUnstakeTransaction -> Maybe Bool
+defaultGetTonWalletUnstakeTransaction :: GetTonWalletUnstakeTransaction
+instance GHC.Show.Show TD.Query.GetTonWalletUnstakeTransaction.GetTonWalletUnstakeTransaction
+instance GHC.Classes.Eq TD.Query.GetTonWalletUnstakeTransaction.GetTonWalletUnstakeTransaction
+instance TD.Lib.Internal.ShortShow TD.Query.GetTonWalletUnstakeTransaction.GetTonWalletUnstakeTransaction
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetTonWalletUnstakeTransaction.GetTonWalletUnstakeTransaction
 
 module TD.Query.GetTopChats
 
@@ -45950,6 +46720,21 @@ instance GHC.Classes.Eq TD.Query.LogOut.LogOut
 instance TD.Lib.Internal.ShortShow TD.Query.LogOut.LogOut
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.LogOut.LogOut
 
+module TD.Query.MarkChatAsNotSpam
+
+-- | Removes the spam mark from a chat that was automatically marked as
+--   spam. The chat is moved to the main chat list and its notification
+--   settings are reset to the default. Returns <a>Ok</a>
+data MarkChatAsNotSpam
+MarkChatAsNotSpam :: Maybe Int -> MarkChatAsNotSpam
+
+-- | Chat identifier
+[chat_id] :: MarkChatAsNotSpam -> Maybe Int
+instance GHC.Show.Show TD.Query.MarkChatAsNotSpam.MarkChatAsNotSpam
+instance GHC.Classes.Eq TD.Query.MarkChatAsNotSpam.MarkChatAsNotSpam
+instance TD.Lib.Internal.ShortShow TD.Query.MarkChatAsNotSpam.MarkChatAsNotSpam
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.MarkChatAsNotSpam.MarkChatAsNotSpam
+
 module TD.Query.MarkChecklistTasksAsDone
 
 -- | Marks tasks of a checklist in a message as done or not done. Returns
@@ -46784,6 +47569,25 @@ instance GHC.Classes.Eq TD.Query.ReadFilePart.ReadFilePart
 instance TD.Lib.Internal.ShortShow TD.Query.ReadFilePart.ReadFilePart
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReadFilePart.ReadFilePart
 
+module TD.Query.ReadNewsfeed
+
+-- | Marks messages in the newsfeed as read up to the specified position.
+--   Returns <a>Ok</a>
+data ReadNewsfeed
+ReadNewsfeed :: Maybe Int -> Maybe NewsfeedPosition -> ReadNewsfeed
+
+-- | Identifier of the chat folder whose newsfeed is read; pass 0 to read
+--   the newsfeed of all joined channels
+[chat_folder_id] :: ReadNewsfeed -> Maybe Int
+
+-- | Position of the last read message in the newsfeed
+[position] :: ReadNewsfeed -> Maybe NewsfeedPosition
+defaultReadNewsfeed :: ReadNewsfeed
+instance GHC.Show.Show TD.Query.ReadNewsfeed.ReadNewsfeed
+instance GHC.Classes.Eq TD.Query.ReadNewsfeed.ReadNewsfeed
+instance TD.Lib.Internal.ShortShow TD.Query.ReadNewsfeed.ReadNewsfeed
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReadNewsfeed.ReadNewsfeed
+
 module TD.Query.ReaddQuickReplyShortcutMessages
 
 -- | Re-adds quick reply messages that failed to add. Can be called only
@@ -46831,10 +47635,10 @@ instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.RecognizeSpeech.RecognizeSpeech
 module TD.Query.RecognizeSpeechInFile
 
 -- | Recognizes speech in an audio file and returns the recognized text;
---   can be used only if getOption("can_recognize_speech") or speech
---   recognition trial is available; must not be used in secret chats. The
---   file must be in OGG format with the Opus codec and must have a size of
---   up to 1 MB. Returns <a>Text</a>
+--   for Telegram Premium users only, unless a speech recognition trial is
+--   available; must not be used in secret chats. The file must be in OGG
+--   format with the Opus codec and must have a size of up to 1 MB. Returns
+--   <a>Text</a>
 data RecognizeSpeechInFile
 RecognizeSpeechInFile :: Maybe InputFile -> Maybe Int -> RecognizeSpeechInFile
 
@@ -47896,6 +48700,25 @@ instance GHC.Classes.Eq TD.Query.ReportMessageReactions.ReportMessageReactions
 instance TD.Lib.Internal.ShortShow TD.Query.ReportMessageReactions.ReportMessageReactions
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReportMessageReactions.ReportMessageReactions
 
+module TD.Query.ReportNewsfeedSponsoredMessage
+
+-- | Reports a sponsored message from the newsfeed to Telegram moderators.
+--   Returns <a>ReportSponsoredResult</a>
+data ReportNewsfeedSponsoredMessage
+ReportNewsfeedSponsoredMessage :: Maybe Int -> Maybe ByteString -> ReportNewsfeedSponsoredMessage
+
+-- | Identifier of the sponsored message
+[message_id] :: ReportNewsfeedSponsoredMessage -> Maybe Int
+
+-- | Option identifier chosen by the user; leave empty for the initial
+--   request
+[option_id] :: ReportNewsfeedSponsoredMessage -> Maybe ByteString
+defaultReportNewsfeedSponsoredMessage :: ReportNewsfeedSponsoredMessage
+instance GHC.Show.Show TD.Query.ReportNewsfeedSponsoredMessage.ReportNewsfeedSponsoredMessage
+instance GHC.Classes.Eq TD.Query.ReportNewsfeedSponsoredMessage.ReportNewsfeedSponsoredMessage
+instance TD.Lib.Internal.ShortShow TD.Query.ReportNewsfeedSponsoredMessage.ReportNewsfeedSponsoredMessage
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReportNewsfeedSponsoredMessage.ReportNewsfeedSponsoredMessage
+
 module TD.Query.ReportPhoneNumberCodeMissing
 
 -- | Reports that the authentication code wasn't delivered via SMS to the
@@ -48652,18 +49475,31 @@ instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SearchFileDownloads.SearchFileD
 module TD.Query.SearchGiftsForResale
 
 -- | Returns upgraded gifts that can be bought from other owners using
---   sendResoldGift or getGiftOnChainPurchaseTransaction. Returns
---   <a>GiftsForResale</a>
+--   sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one
+--   gift identifier is specified, then the rarity of the attributes in
+--   giftsForResale.models, giftsForResale.symbols, and
+--   giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with
+--   per_mille == 0 and must not be shown. Returns <a>GiftsForResale</a>
 data SearchGiftsForResale
-SearchGiftsForResale :: Maybe Int -> Maybe GiftForResaleOrder -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe [UpgradedGiftAttributeId] -> Maybe Text -> Maybe Int -> SearchGiftsForResale
+SearchGiftsForResale :: Maybe [Int] -> Maybe Text -> Maybe GiftForResaleOrder -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe [UpgradedGiftAttributeId] -> Maybe Text -> Maybe Int -> SearchGiftsForResale
 
--- | Identifier of the regular gift that was upgraded to a unique gift
-[gift_id] :: SearchGiftsForResale -> Maybe Int
+-- | Identifiers of the regular gifts that were upgraded to unique gifts;
+--   1-getOption("gift_resale_search_gift_count_max") identifiers
+[gift_ids] :: SearchGiftsForResale -> Maybe [Int]
+
+-- | Query to search for in names of models, symbols, and backdrops of the
+--   gifts; may be empty to return all gifts
+[query] :: SearchGiftsForResale -> Maybe Text
 
 -- | Order in which the results will be sorted
 [order] :: SearchGiftsForResale -> Maybe GiftForResaleOrder
 
--- | Pass true to get only gifts suitable for crafting
+-- | Pass true to sort the results in the reverse order
+[reverse_order] :: SearchGiftsForResale -> Maybe Bool
+
+-- | Pass true to get only gifts suitable for crafting; must be false if
+--   more than one gift identifier is specified, query is non-empty, or
+--   reverse_order is true
 [for_crafting] :: SearchGiftsForResale -> Maybe Bool
 
 -- | Pass true to get gifts that can be bought using Telegram Stars. If
@@ -48686,13 +49522,15 @@ SearchGiftsForResale :: Maybe Int -> Maybe GiftForResaleOrder -> Maybe Bool -> M
 -- | Pass true to get gifts sold on-chain on Fragment; may be true only if
 --   getOption("can_buy_on_chain_gifts") is true. Must be false if
 --   for_crafting is true or if the gift will be bought for another user or
---   a channel chat
+--   a channel chat. Must be false if more than one gift identifier is
+--   specified, query is non-empty, or reverse_order is true
 [for_fragment] :: SearchGiftsForResale -> Maybe Bool
 
 -- | Attributes used to filter gifts. If multiple attributes of the same
 --   type are specified, then all of them are allowed. If no attributes of
 --   a specific type are specified, then all values for this attribute type
---   are allowed
+--   are allowed. Model attributes must not be specified if more than one
+--   gift identifier is specified
 [attributes] :: SearchGiftsForResale -> Maybe [UpgradedGiftAttributeId]
 
 -- | Offset of the first entry to return as received from the previous
@@ -49035,6 +49873,27 @@ instance GHC.Show.Show TD.Query.SearchRecentlyFoundChats.SearchRecentlyFoundChat
 instance GHC.Classes.Eq TD.Query.SearchRecentlyFoundChats.SearchRecentlyFoundChats
 instance TD.Lib.Internal.ShortShow TD.Query.SearchRecentlyFoundChats.SearchRecentlyFoundChats
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SearchRecentlyFoundChats.SearchRecentlyFoundChats
+
+module TD.Query.SearchRecommendedNewsfeed
+
+-- | Returns recommended messages from channels for the newsfeed that are
+--   relevant to a query. Can be used only if
+--   getOption("is_newsfeed_available"). If
+--   getOption("need_premium_for_newsfeed"), then the method can be used
+--   only by Telegram Premium users. Returns <a>NewsfeedRecommendations</a>
+data SearchRecommendedNewsfeed
+SearchRecommendedNewsfeed :: Maybe Text -> Maybe Int -> SearchRecommendedNewsfeed
+
+-- | Query to search for; must be non-empty
+[query] :: SearchRecommendedNewsfeed -> Maybe Text
+
+-- | The maximum number of messages to be returned; 1-200
+[limit] :: SearchRecommendedNewsfeed -> Maybe Int
+defaultSearchRecommendedNewsfeed :: SearchRecommendedNewsfeed
+instance GHC.Show.Show TD.Query.SearchRecommendedNewsfeed.SearchRecommendedNewsfeed
+instance GHC.Classes.Eq TD.Query.SearchRecommendedNewsfeed.SearchRecommendedNewsfeed
+instance TD.Lib.Internal.ShortShow TD.Query.SearchRecommendedNewsfeed.SearchRecommendedNewsfeed
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SearchRecommendedNewsfeed.SearchRecommendedNewsfeed
 
 module TD.Query.SearchSavedMessages
 
@@ -49643,7 +50502,8 @@ instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SendGift.SendGift
 module TD.Query.SendGiftOnChainPurchaseOffer
 
 -- | Sends an on-chain offer to purchase an upgraded gift for TON Grams;
---   can be used only if getOption("can_use_ton_wallet"). Returns the
+--   can be used only if getOption("can_use_ton_wallet") and
+--   getOption("can_send_on_chain_gift_purchase_offers"). Returns the
 --   transaction that must be sent from the TON wallet of the current user
 --   to create the offer. The offer is created only after the transaction
 --   is executed on the TON blockchain. Returns
@@ -49839,7 +50699,7 @@ module TD.Query.SendMessageViewMetrics
 --   viewport was destroyed, or the total view duration exceeded 5 minutes.
 --   Returns <a>Ok</a>
 data SendMessageViewMetrics
-SendMessageViewMetrics :: Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> SendMessageViewMetrics
+SendMessageViewMetrics :: Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe MessageSource -> Maybe NewsfeedRecommendation -> SendMessageViewMetrics
 
 -- | Chat identifier
 [chat_id] :: SendMessageViewMetrics -> Maybe Int
@@ -49855,18 +50715,60 @@ SendMessageViewMetrics :: Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Ma
 --   seconds after any action from the user, in milliseconds
 [active_time_in_view_ms] :: SendMessageViewMetrics -> Maybe Int
 
--- | The ratio of the post height to the viewport height in 1/1000
---   fractions
+-- | The ratio of the full message height to the viewport height in 1/1000
+--   fractions, even for message previews; 0 if the full message height is
+--   unknown
 [height_to_viewport_ratio_per_mille] :: SendMessageViewMetrics -> Maybe Int
 
--- | The ratio of the viewed post height to the full post height in 1/1000
---   fractions; 0-1000
+-- | The ratio of the viewed message height to the full message height in
+--   1/1000 fractions; 0-1000; 0 if the full message height is unknown
 [seen_range_ratio_per_mille] :: SendMessageViewMetrics -> Maybe Int
+
+-- | Source of the message view; pass null if unknown
+[source] :: SendMessageViewMetrics -> Maybe MessageSource
+
+-- | The newsfeed recommendation that led to the message view; pass null if
+--   the view isn't related to a recommendation
+[recommendation] :: SendMessageViewMetrics -> Maybe NewsfeedRecommendation
 defaultSendMessageViewMetrics :: SendMessageViewMetrics
 instance GHC.Show.Show TD.Query.SendMessageViewMetrics.SendMessageViewMetrics
 instance GHC.Classes.Eq TD.Query.SendMessageViewMetrics.SendMessageViewMetrics
 instance TD.Lib.Internal.ShortShow TD.Query.SendMessageViewMetrics.SendMessageViewMetrics
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SendMessageViewMetrics.SendMessageViewMetrics
+
+module TD.Query.SendNewsfeedEvent
+
+-- | Informs TDLib about an action with a message or a chat from the
+--   newsfeed that can't be observed by the server. Returns <a>Ok</a>
+data SendNewsfeedEvent
+SendNewsfeedEvent :: Maybe Int -> Maybe Int -> Maybe NewsfeedAction -> Maybe Int -> Maybe MessageSource -> Maybe NewsfeedRecommendation -> SendNewsfeedEvent
+
+-- | Identifier of the channel chat
+[chat_id] :: SendNewsfeedEvent -> Maybe Int
+
+-- | Identifier of the message; pass 0 for newsfeedActionHideChat and
+--   newsfeedActionOpenChat if the action isn't related to a message
+[message_id] :: SendNewsfeedEvent -> Maybe Int
+
+-- | The action
+[action] :: SendNewsfeedEvent -> Maybe NewsfeedAction
+
+-- | Duration of the action, in milliseconds; for example, the time before
+--   returning to the app after a link was opened or the duration of media
+--   viewing; 0 if unknown
+[duration_ms] :: SendNewsfeedEvent -> Maybe Int
+
+-- | Source of the action; pass null if unknown
+[source] :: SendNewsfeedEvent -> Maybe MessageSource
+
+-- | The newsfeed recommendation that led to the action; pass null if the
+--   action isn't related to a recommendation
+[recommendation] :: SendNewsfeedEvent -> Maybe NewsfeedRecommendation
+defaultSendNewsfeedEvent :: SendNewsfeedEvent
+instance GHC.Show.Show TD.Query.SendNewsfeedEvent.SendNewsfeedEvent
+instance GHC.Classes.Eq TD.Query.SendNewsfeedEvent.SendNewsfeedEvent
+instance TD.Lib.Internal.ShortShow TD.Query.SendNewsfeedEvent.SendNewsfeedEvent
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SendNewsfeedEvent.SendNewsfeedEvent
 
 module TD.Query.SendPassportAuthorizationForm
 
@@ -50140,9 +51042,10 @@ module TD.Query.SendTonWalletTransaction
 -- | Sends a transaction signed by the application from the TON wallet of
 --   the current user without adding a message about it to any chat; can be
 --   used only if getOption("can_use_ton_wallet"). Use the method to send
---   transactions described by upgradedGiftDepositInfo,
---   giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction
---   objects. Returns <a>TonWalletTransferResult</a>
+--   transactions described by GiftOnChainSaleTransaction,
+--   giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and
+--   upgradedGiftDepositInfo objects. Returns
+--   <a>TonWalletTransferResult</a>
 data SendTonWalletTransaction
 SendTonWalletTransaction :: Maybe ByteString -> Maybe ByteString -> SendTonWalletTransaction
 
@@ -51413,6 +52316,29 @@ instance GHC.Classes.Eq TD.Query.SetCommands.SetCommands
 instance TD.Lib.Internal.ShortShow TD.Query.SetCommands.SetCommands
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetCommands.SetCommands
 
+module TD.Query.SetCommunityMemberAdministratorRights
+
+-- | Changes administrator rights of a user in a community; requires
+--   can_promote_members administrator right in the community. Returns
+--   <a>Ok</a>
+data SetCommunityMemberAdministratorRights
+SetCommunityMemberAdministratorRights :: Maybe Int -> Maybe Int -> Maybe CommunityAdministratorRights -> SetCommunityMemberAdministratorRights
+
+-- | Identifier of the community
+[community_id] :: SetCommunityMemberAdministratorRights -> Maybe Int
+
+-- | Identifier of the user
+[user_id] :: SetCommunityMemberAdministratorRights -> Maybe Int
+
+-- | New administrator rights of the user; pass null or rights with all
+--   fields set to false to demote the user
+[rights] :: SetCommunityMemberAdministratorRights -> Maybe CommunityAdministratorRights
+defaultSetCommunityMemberAdministratorRights :: SetCommunityMemberAdministratorRights
+instance GHC.Show.Show TD.Query.SetCommunityMemberAdministratorRights.SetCommunityMemberAdministratorRights
+instance GHC.Classes.Eq TD.Query.SetCommunityMemberAdministratorRights.SetCommunityMemberAdministratorRights
+instance TD.Lib.Internal.ShortShow TD.Query.SetCommunityMemberAdministratorRights.SetCommunityMemberAdministratorRights
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetCommunityMemberAdministratorRights.SetCommunityMemberAdministratorRights
+
 module TD.Query.SetCommunityName
 
 -- | Changes the name of the given community; requires can_change_info
@@ -52204,6 +53130,45 @@ instance GHC.Show.Show TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySetti
 instance GHC.Classes.Eq TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySettings
 instance TD.Lib.Internal.ShortShow TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySettings
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySettings
+
+module TD.Query.SetNewsfeedInterestCategories
+
+-- | Changes the list of interest categories chosen by the current user,
+--   which are used to recommend messages for the newsfeed. Returns
+--   <a>Ok</a>
+data SetNewsfeedInterestCategories
+SetNewsfeedInterestCategories :: Maybe [Int] -> SetNewsfeedInterestCategories
+
+-- | Identifiers of the chosen interest categories; replaces the previously
+--   chosen categories
+[category_ids] :: SetNewsfeedInterestCategories -> Maybe [Int]
+instance GHC.Show.Show TD.Query.SetNewsfeedInterestCategories.SetNewsfeedInterestCategories
+instance GHC.Classes.Eq TD.Query.SetNewsfeedInterestCategories.SetNewsfeedInterestCategories
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedInterestCategories.SetNewsfeedInterestCategories
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedInterestCategories.SetNewsfeedInterestCategories
+
+module TD.Query.SetNewsfeedMessageInterest
+
+-- | Informs the server whether a recommended message from the newsfeed is
+--   interesting to the current user. The information is used to improve
+--   recommendations. Returns <a>Ok</a>
+data SetNewsfeedMessageInterest
+SetNewsfeedMessageInterest :: Maybe Int -> Maybe Int -> Maybe Bool -> SetNewsfeedMessageInterest
+
+-- | Identifier of the channel chat that sent the message
+[chat_id] :: SetNewsfeedMessageInterest -> Maybe Int
+
+-- | Identifier of the message
+[message_id] :: SetNewsfeedMessageInterest -> Maybe Int
+
+-- | Pass true if the message is interesting to the user; pass false if the
+--   message isn't interesting to the user
+[is_interesting] :: SetNewsfeedMessageInterest -> Maybe Bool
+defaultSetNewsfeedMessageInterest :: SetNewsfeedMessageInterest
+instance GHC.Show.Show TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
+instance GHC.Classes.Eq TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
 
 module TD.Query.SetOption
 
@@ -53861,6 +54826,29 @@ instance GHC.Classes.Eq TD.Query.ToggleChatHasProtectedContent.ToggleChatHasProt
 instance TD.Lib.Internal.ShortShow TD.Query.ToggleChatHasProtectedContent.ToggleChatHasProtectedContent
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ToggleChatHasProtectedContent.ToggleChatHasProtectedContent
 
+module TD.Query.ToggleChatIsHiddenFromChatLists
+
+-- | Changes whether a channel chat is hidden from chat lists, so that its
+--   messages are shown only in the newsfeed. Can be used to join a channel
+--   to show it only in the newsfeed. Can be used only if
+--   getOption("is_newsfeed_available"). If
+--   getOption("need_premium_for_newsfeed"), then the method can be used
+--   only by Telegram Premium users. Returns <a>ChatJoinResult</a>
+data ToggleChatIsHiddenFromChatLists
+ToggleChatIsHiddenFromChatLists :: Maybe Int -> Maybe Bool -> ToggleChatIsHiddenFromChatLists
+
+-- | Chat identifier of the channel
+[chat_id] :: ToggleChatIsHiddenFromChatLists -> Maybe Int
+
+-- | Pass true to hide the channel from chat lists; pass false to show it
+--   in chat lists
+[is_hidden_from_chat_lists] :: ToggleChatIsHiddenFromChatLists -> Maybe Bool
+defaultToggleChatIsHiddenFromChatLists :: ToggleChatIsHiddenFromChatLists
+instance GHC.Show.Show TD.Query.ToggleChatIsHiddenFromChatLists.ToggleChatIsHiddenFromChatLists
+instance GHC.Classes.Eq TD.Query.ToggleChatIsHiddenFromChatLists.ToggleChatIsHiddenFromChatLists
+instance TD.Lib.Internal.ShortShow TD.Query.ToggleChatIsHiddenFromChatLists.ToggleChatIsHiddenFromChatLists
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ToggleChatIsHiddenFromChatLists.ToggleChatIsHiddenFromChatLists
+
 module TD.Query.ToggleChatIsMarkedAsUnread
 
 -- | Changes the marked as unread state of a chat. Returns <a>Ok</a>
@@ -54984,6 +55972,20 @@ instance GHC.Show.Show TD.Query.ViewMessages.ViewMessages
 instance GHC.Classes.Eq TD.Query.ViewMessages.ViewMessages
 instance TD.Lib.Internal.ShortShow TD.Query.ViewMessages.ViewMessages
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ViewMessages.ViewMessages
+
+module TD.Query.ViewNewsfeedSponsoredMessage
+
+-- | Informs TDLib that the user viewed a sponsored message from the
+--   newsfeed. Returns <a>Ok</a>
+data ViewNewsfeedSponsoredMessage
+ViewNewsfeedSponsoredMessage :: Maybe Int -> ViewNewsfeedSponsoredMessage
+
+-- | Identifier of the sponsored message
+[message_id] :: ViewNewsfeedSponsoredMessage -> Maybe Int
+instance GHC.Show.Show TD.Query.ViewNewsfeedSponsoredMessage.ViewNewsfeedSponsoredMessage
+instance GHC.Classes.Eq TD.Query.ViewNewsfeedSponsoredMessage.ViewNewsfeedSponsoredMessage
+instance TD.Lib.Internal.ShortShow TD.Query.ViewNewsfeedSponsoredMessage.ViewNewsfeedSponsoredMessage
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ViewNewsfeedSponsoredMessage.ViewNewsfeedSponsoredMessage
 
 module TD.Query.ViewPremiumFeature
 

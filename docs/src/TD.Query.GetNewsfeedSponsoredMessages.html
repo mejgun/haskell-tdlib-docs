@@ -1,0 +1,94 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><link rel="stylesheet" type="text/css" href="style.css" /><script type="text/javascript" src="highlight.js"></script></head><body><pre><span class="hs-keyword">module</span><span> </span><span class="hs-identifier">TD.Query.GetNewsfeedSponsoredMessages</span><span>
+</span><span id="line-2"></span><span>  </span><span class="hs-special">(</span><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier">GetNewsfeedSponsoredMessages</span></a></span><span class="hs-special">(</span><span class="hs-glyph">..</span><span class="hs-special">)</span><span>
+</span><span id="line-3"></span><span>  </span><span class="hs-special">)</span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-4"></span><span>
+</span><span id="line-5"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">A</span></span><span>
+</span><span id="line-6"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><span class="hs-identifier">Data.Aeson.Types</span></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">AT</span></span><span>
+</span><span id="line-7"></span><span class="hs-keyword">import</span><span> </span><span class="hs-keyword">qualified</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html"><span class="hs-identifier">TD.Lib.Internal</span></a></span><span> </span><span class="hs-keyword">as</span><span> </span><span class="annot"><span class="hs-identifier">I</span></span><span>
+</span><span id="line-8"></span><span>
+</span><span id="line-9"></span><span class="annot"><span class="hs-comment">-- | Returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message. Returns 'TD.Data.NewsfeedSponsoredMessages.NewsfeedSponsoredMessages'</span></span><span>
+</span><span id="line-10"></span><span class="hs-keyword">data</span><span> </span><span id="GetNewsfeedSponsoredMessages"><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-var">GetNewsfeedSponsoredMessages</span></a></span></span><span>
+</span><span id="line-11"></span><span>  </span><span class="hs-glyph">=</span><span> </span><span id="GetNewsfeedSponsoredMessages"><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-var">GetNewsfeedSponsoredMessages</span></a></span></span><span>
+</span><span id="line-12"></span><span>    </span><span class="hs-special">{</span><span> </span><span id="for_recommendations"><span class="annot"><span class="annottext">GetNewsfeedSponsoredMessages -&gt; Maybe Bool
+</span><a href="TD.Query.GetNewsfeedSponsoredMessages.html#for_recommendations"><span class="hs-identifier hs-var hs-var">for_recommendations</span></a></span></span><span> </span><span class="hs-glyph">::</span><span> </span><span class="annot"><span class="hs-identifier hs-type">Maybe</span></span><span> </span><span class="annot"><span class="hs-identifier hs-type">Bool</span></span><span> </span><span class="annot"><span class="hs-comment">-- ^ Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed</span></span><span>
+</span><span id="line-13"></span><span>    </span><span class="hs-special">}</span><span>
+</span><span id="line-14"></span><span>  </span><span class="hs-keyword">deriving</span><span> </span><span class="hs-special">(</span><span id="local-6989586621680180975"><span id="local-6989586621680180980"><span class="annot"><span class="annottext">GetNewsfeedSponsoredMessages
+-&gt; GetNewsfeedSponsoredMessages -&gt; Bool
+(GetNewsfeedSponsoredMessages
+ -&gt; GetNewsfeedSponsoredMessages -&gt; Bool)
+-&gt; (GetNewsfeedSponsoredMessages
+    -&gt; GetNewsfeedSponsoredMessages -&gt; Bool)
+-&gt; Eq GetNewsfeedSponsoredMessages
+forall a. (a -&gt; a -&gt; Bool) -&gt; (a -&gt; a -&gt; Bool) -&gt; Eq a
+$c== :: GetNewsfeedSponsoredMessages
+-&gt; GetNewsfeedSponsoredMessages -&gt; Bool
+== :: GetNewsfeedSponsoredMessages
+-&gt; GetNewsfeedSponsoredMessages -&gt; Bool
+$c/= :: GetNewsfeedSponsoredMessages
+-&gt; GetNewsfeedSponsoredMessages -&gt; Bool
+/= :: GetNewsfeedSponsoredMessages
+-&gt; GetNewsfeedSponsoredMessages -&gt; Bool
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var">Eq</span></span></span></span><span class="hs-special">,</span><span> </span><span id="local-6989586621680180986"><span id="local-6989586621680180993"><span id="local-6989586621680180997"><span class="annot"><span class="annottext">Int -&gt; GetNewsfeedSponsoredMessages -&gt; ShowS
+[GetNewsfeedSponsoredMessages] -&gt; ShowS
+GetNewsfeedSponsoredMessages -&gt; String
+(Int -&gt; GetNewsfeedSponsoredMessages -&gt; ShowS)
+-&gt; (GetNewsfeedSponsoredMessages -&gt; String)
+-&gt; ([GetNewsfeedSponsoredMessages] -&gt; ShowS)
+-&gt; Show GetNewsfeedSponsoredMessages
+forall a.
+(Int -&gt; a -&gt; ShowS) -&gt; (a -&gt; String) -&gt; ([a] -&gt; ShowS) -&gt; Show a
+$cshowsPrec :: Int -&gt; GetNewsfeedSponsoredMessages -&gt; ShowS
+showsPrec :: Int -&gt; GetNewsfeedSponsoredMessages -&gt; ShowS
+$cshow :: GetNewsfeedSponsoredMessages -&gt; String
+show :: GetNewsfeedSponsoredMessages -&gt; String
+$cshowList :: [GetNewsfeedSponsoredMessages] -&gt; ShowS
+showList :: [GetNewsfeedSponsoredMessages] -&gt; ShowS
+</span><span class="hs-identifier hs-var hs-var hs-var hs-var hs-var hs-var hs-var hs-var">Show</span></span></span></span></span><span class="hs-special">)</span><span>
+</span><span id="line-15"></span><span>
+</span><span id="line-16"></span><span class="hs-keyword">instance</span><span> </span><span class="annot"><a href="TD.Lib.Internal.html#ShortShow"><span class="hs-identifier hs-type">I.ShortShow</span></a></span><span> </span><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-type">GetNewsfeedSponsoredMessages</span></a></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-17"></span><span>  </span><span id="local-6989586621680181009"><span class="annot"><span class="annottext">shortShow :: GetNewsfeedSponsoredMessages -&gt; String
+</span><a href="#local-6989586621680181009"><span class="hs-identifier hs-var hs-var hs-var hs-var">shortShow</span></a></span></span><span>
+</span><span id="line-18"></span><span>    </span><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-type">GetNewsfeedSponsoredMessages</span></a></span><span>
+</span><span id="line-19"></span><span>      </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">for_recommendations :: GetNewsfeedSponsoredMessages -&gt; Maybe Bool
+</span><a href="TD.Query.GetNewsfeedSponsoredMessages.html#for_recommendations"><span class="hs-identifier hs-var">for_recommendations</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680181011"><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680181011"><span class="hs-identifier hs-var">for_recommendations_</span></a></span></span><span>
+</span><span id="line-20"></span><span>      </span><span class="hs-special">}</span><span>
+</span><span id="line-21"></span><span>        </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;GetNewsfeedSponsoredMessages&quot;</span></span><span>
+</span><span id="line-22"></span><span>          </span><span class="annot"><span class="annottext">String -&gt; ShowS
+forall a. [a] -&gt; [a] -&gt; [a]
+</span><span class="hs-operator hs-var">++</span></span><span> </span><span class="annot"><span class="annottext">[String] -&gt; String
+</span><a href="TD.Lib.Internal.html#cc"><span class="hs-identifier hs-var">I.cc</span></a></span><span>
+</span><span id="line-23"></span><span>          </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">String
+</span><span class="hs-string">&quot;for_recommendations&quot;</span></span><span> </span><span class="annot"><span class="annottext">String -&gt; Maybe Bool -&gt; String
+forall a. ShortShow a =&gt; String -&gt; Maybe a -&gt; String
+</span><a href="TD.Lib.Internal.html#p"><span class="hs-operator hs-var">`I.p`</span></a></span><span> </span><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680181011"><span class="hs-identifier hs-var">for_recommendations_</span></a></span><span>
+</span><span id="line-24"></span><span>          </span><span class="hs-special">]</span><span>
+</span><span id="line-25"></span><span>
+</span><span id="line-26"></span><span class="hs-keyword">instance</span><span> </span><span id="local-6989586621680181016"><span id="local-6989586621680181020"><span id="local-6989586621680181023"><span class="annot"><span class="hs-identifier hs-type">AT.ToJSON</span></span><span> </span><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-type">GetNewsfeedSponsoredMessages</span></a></span></span></span></span><span> </span><span class="hs-keyword">where</span><span>
+</span><span id="line-27"></span><span>  </span><span id="local-6989586621680181042"><span class="annot"><span class="annottext">toJSON :: GetNewsfeedSponsoredMessages -&gt; Value
+</span><a href="#local-6989586621680181042"><span class="hs-identifier hs-var hs-var hs-var hs-var">toJSON</span></a></span></span><span>
+</span><span id="line-28"></span><span>    </span><span class="annot"><a href="TD.Query.GetNewsfeedSponsoredMessages.html#GetNewsfeedSponsoredMessages"><span class="hs-identifier hs-type">GetNewsfeedSponsoredMessages</span></a></span><span>
+</span><span id="line-29"></span><span>      </span><span class="hs-special">{</span><span> </span><span class="annot"><span class="annottext">for_recommendations :: GetNewsfeedSponsoredMessages -&gt; Maybe Bool
+</span><a href="TD.Query.GetNewsfeedSponsoredMessages.html#for_recommendations"><span class="hs-identifier hs-var">for_recommendations</span></a></span><span> </span><span class="hs-glyph">=</span><span> </span><span id="local-6989586621680181044"><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680181044"><span class="hs-identifier hs-var">for_recommendations_</span></a></span></span><span>
+</span><span id="line-30"></span><span>      </span><span class="hs-special">}</span><span>
+</span><span id="line-31"></span><span>        </span><span class="hs-glyph">=</span><span> </span><span class="annot"><span class="annottext">[Pair] -&gt; Value
+</span><span class="hs-identifier hs-var">A.object</span></span><span>
+</span><span id="line-32"></span><span>          </span><span class="hs-special">[</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;@type&quot;</span></span><span>               </span><span class="annot"><span class="annottext">Key -&gt; Value -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Text -&gt; Value
+</span><span class="hs-identifier hs-var">AT.String</span></span><span> </span><span class="annot"><span class="annottext">Text
+</span><span class="hs-string">&quot;getNewsfeedSponsoredMessages&quot;</span></span><span>
+</span><span id="line-33"></span><span>          </span><span class="hs-special">,</span><span> </span><span class="annot"><span class="annottext">Key
+</span><span class="hs-string">&quot;for_recommendations&quot;</span></span><span> </span><span class="annot"><span class="annottext">Key -&gt; Maybe Bool -&gt; Pair
+forall kv v. (KeyValue kv, ToJSON v) =&gt; Key -&gt; v -&gt; kv
+forall v. ToJSON v =&gt; Key -&gt; v -&gt; Pair
+</span><span class="hs-operator hs-var">A..=</span></span><span> </span><span class="annot"><span class="annottext">Maybe Bool
+</span><a href="#local-6989586621680181044"><span class="hs-identifier hs-var">for_recommendations_</span></a></span><span>
+</span><span id="line-34"></span><span>          </span><span class="hs-special">]</span><span>
+</span><span id="line-35"></span><span>
+</span><span id="line-36"></span></pre></body></html>
