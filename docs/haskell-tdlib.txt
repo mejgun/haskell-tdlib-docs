@@ -7,7 +7,7 @@
 --   Please see the README on GitHub at
 --   <a>https://github.com/mejgun/haskell-tdlib</a>
 @package haskell-tdlib
-@version 2.1.34.0
+@version 2.1.36.0
 
 module TD.Lib.Internal
 newtype Extra
@@ -1213,7 +1213,7 @@ data TonWalletStakingInfo
 
 -- | Contains information about staking of TON Grams from the TON wallet of
 --   the current user
-TonWalletStakingInfo :: Maybe Bool -> Maybe Bool -> Maybe Double -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> TonWalletStakingInfo
+TonWalletStakingInfo :: Maybe Bool -> Maybe Bool -> Maybe Double -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Int -> TonWalletStakingInfo
 
 -- | True, if staking is temporarily halted; all staking operations are
 --   unavailable
@@ -1242,6 +1242,19 @@ TonWalletStakingInfo :: Maybe Bool -> Maybe Bool -> Maybe Double -> Maybe Int ->
 
 -- | Point in time (Unix timestamp) when the current staking round ends
 [round_close_date] :: TonWalletStakingInfo -> Maybe Int
+
+-- | Expected profit from the current staking position in a day at the
+--   current rate, in the smallest units of TON Grams; -1 if unknown
+[expected_daily_profit_amount] :: TonWalletStakingInfo -> Maybe Int
+
+-- | Expected profit from the current staking position in 30 days at the
+--   current rate, in the smallest units of TON Grams; -1 if unknown
+[expected_monthly_profit_amount] :: TonWalletStakingInfo -> Maybe Int
+
+-- | Total profit received from staking for all time, including the current
+--   position and the pending amount, in the smallest units of TON Grams;
+--   -1 if unknown
+[total_profit_amount] :: TonWalletStakingInfo -> Maybe Int
 instance GHC.Show.Show TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
 instance GHC.Classes.Eq TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
 instance TD.Lib.Internal.ShortShow TD.Data.TonWalletStakingInfo.TonWalletStakingInfo
@@ -2680,6 +2693,193 @@ instance GHC.Show.Show TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLangu
 instance GHC.Classes.Eq TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLanguages
 instance TD.Lib.Internal.ShortShow TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLanguages
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SpeechRecognitionLanguages.SpeechRecognitionLanguages
+
+module TD.Data.SimInfo
+data SimInfo
+
+-- | Contains information about the SIM card in the device
+SimInfo :: Maybe Int -> Maybe Bool -> Maybe Text -> Maybe Text -> SimInfo
+
+-- | Identifier of the subscription of the SIM card on Android; 0 if
+--   unknown. The identifier changes when the SIM card is replaced
+[subscription_id] :: SimInfo -> Maybe Int
+
+-- | True, if the subscription of the SIM card couldn't be identified
+--   unambiguously, for example, because there are multiple SIM cards in
+--   the device
+[is_ambiguous] :: SimInfo -> Maybe Bool
+
+-- | Name of the carrier of the SIM card; may be empty if unknown
+[carrier] :: SimInfo -> Maybe Text
+
+-- | Token received from the system API for verification of the SIM card on
+--   iOS; may be empty if unknown
+[ios_token] :: SimInfo -> Maybe Text
+defaultSimInfo :: SimInfo
+instance GHC.Show.Show TD.Data.SimInfo.SimInfo
+instance GHC.Classes.Eq TD.Data.SimInfo.SimInfo
+instance TD.Lib.Internal.ShortShow TD.Data.SimInfo.SimInfo
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SimInfo.SimInfo
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.SimInfo.SimInfo
+
+module TD.Data.SimBindingState
+data SimBindingState
+
+-- | Describes the state of binding of the SIM card with the phone number
+--   of the account to a session
+SimBindingState :: Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Bool -> Maybe Int -> Maybe Bool -> SimBindingState
+
+-- | True, if binding of the SIM card is required for the account. If
+--   false, then the interface for SIM card binding must not be shown
+[is_required] :: SimBindingState -> Maybe Bool
+
+-- | True, if the SIM card is bound to a session of the account
+[is_bound] :: SimBindingState -> Maybe Bool
+
+-- | True, if the SIM card is bound to the current session. Other sessions
+--   of the account follow the state of the primary session
+[is_current_session_primary] :: SimBindingState -> Maybe Bool
+
+-- | True, if the bound SIM card couldn't be identified unambiguously or
+--   was bound using a weak proof
+[is_weak] :: SimBindingState -> Maybe Bool
+
+-- | Point in time (Unix timestamp) until which the current verification of
+--   the SIM card is valid; 0 if unknown
+[expiration_date] :: SimBindingState -> Maybe Int
+
+-- | True, if the session can't be used until the SIM card is verified in
+--   the primary session. Most requests will be postponed until the
+--   restriction is lifted. The app must show a screen asking to verify the
+--   SIM card on the primary device
+[is_restricted] :: SimBindingState -> Maybe Bool
+instance GHC.Show.Show TD.Data.SimBindingState.SimBindingState
+instance GHC.Classes.Eq TD.Data.SimBindingState.SimBindingState
+instance TD.Lib.Internal.ShortShow TD.Data.SimBindingState.SimBindingState
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SimBindingState.SimBindingState
+
+module TD.Data.SimBindingDiagnosticSubscription
+data SimBindingDiagnosticSubscription
+
+-- | Describes a subscription of a SIM card in the device for a diagnostic
+--   event
+SimBindingDiagnosticSubscription :: Maybe Int -> Maybe Int -> Maybe Int -> Maybe Text -> SimBindingDiagnosticSubscription
+
+-- | Identifier of the subscription
+[subscription_id] :: SimBindingDiagnosticSubscription -> Maybe Int
+
+-- | 0-based index of the SIM card slot; 0-7; pass -1 if unknown
+[slot_index] :: SimBindingDiagnosticSubscription -> Maybe Int
+
+-- | State of the SIM card as returned by the system API; pass -1 if
+--   unknown
+[sim_state] :: SimBindingDiagnosticSubscription -> Maybe Int
+
+-- | Mobile country code and mobile network code of the home network of the
+--   SIM card; 5-6 digits; pass an empty string if unknown
+[home_mobile_network_code] :: SimBindingDiagnosticSubscription -> Maybe Text
+defaultSimBindingDiagnosticSubscription :: SimBindingDiagnosticSubscription
+instance GHC.Show.Show TD.Data.SimBindingDiagnosticSubscription.SimBindingDiagnosticSubscription
+instance GHC.Classes.Eq TD.Data.SimBindingDiagnosticSubscription.SimBindingDiagnosticSubscription
+instance TD.Lib.Internal.ShortShow TD.Data.SimBindingDiagnosticSubscription.SimBindingDiagnosticSubscription
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SimBindingDiagnosticSubscription.SimBindingDiagnosticSubscription
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.SimBindingDiagnosticSubscription.SimBindingDiagnosticSubscription
+
+module TD.Data.SimBindingDiagnosticEvent
+data SimBindingDiagnosticEvent
+
+-- | Describes a diagnostic event for SIM card binding
+SimBindingDiagnosticEvent :: Maybe Text -> Maybe Text -> Maybe Text -> Maybe Text -> Maybe Int -> Maybe [SimBindingDiagnosticSubscription] -> Maybe Int -> Maybe Int -> Maybe Int -> Maybe Text -> Maybe Text -> Maybe Int -> Maybe Text -> Maybe Text -> Maybe Text -> Maybe Int -> Maybe Text -> Maybe Bool -> Maybe Bool -> Maybe SimInfo -> SimBindingDiagnosticEvent
+
+-- | Unique identifier of the event; exactly 16 lowercase hexadecimal
+--   characters. The identifier must be kept the same when the event is
+--   sent again
+[_id] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Identifier of a group of related events in the same format as the
+--   identifier of the event; pass an empty string if none
+[correlation_id] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Reason for the event; one of "foreground", "resume",
+--   "subscription_changed", "background", "bind", "recovery", "login",
+--   "logout"
+[trigger] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Type of the network used by the device; one of "wifi", "cellular",
+--   "offline", "other"
+[network_type] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Point in time (Unix timestamp) when the event happened according to
+--   the device clock
+[date] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | Current subscriptions of SIM cards in the device; up to 8. Pass an
+--   empty list if unknown
+[subscriptions] :: SimBindingDiagnosticEvent -> Maybe [SimBindingDiagnosticSubscription]
+
+-- | Number of active subscriptions of SIM cards in the device; 0-8; pass
+--   -1 if unknown. Must be non-negative if subscriptions are unknown
+[active_subscription_count] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | The duration of the application being in the background, in seconds;
+--   0-31536000; pass -1 if unknown
+[background_duration] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | The duration of the check of the SIM card in the device, in
+--   milliseconds; 0-3600000; pass -1 if unknown
+[check_duration] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | Result of the check of the SIM card; one of "bound_ready",
+--   "bound_missing", "different_subscription", "no_subscription",
+--   "permission_missing", "cached_server_state", "api_error", "other";
+--   pass an empty string if unknown
+[reason] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Event in the application interface; one of "main_shown",
+--   "verify_shown", "cleared_auto", "cleared_tap", "stuck"; pass an empty
+--   string if unknown
+[interface_event] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Identifier of the subscription of the SIM card bound to the session as
+--   known to the application; 0 if unknown
+[local_bound_subscription_id] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | Type of entering of the code for SIM card binding; one of "auto",
+--   "manual", "none"; pass an empty string if unknown
+[code_entry_type] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Result of SMS Retriever API usage; one of "received", "timeout",
+--   "not_started", "error"; pass an empty string if unknown
+[sms_retriever_result] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Status of an SMS Retriever API error; up to 32 characters; pass an
+--   empty string if unknown
+[sms_retriever_error] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | Age of the state of SIM card binding cached by the application, in
+--   seconds; 0-31536000; pass -1 if unknown
+[cached_state_age] :: SimBindingDiagnosticEvent -> Maybe Int
+
+-- | Result of the last request to the server; one of "ok", "restricted",
+--   or "error:<a>CODE</a>"; up to 40 characters; pass an empty string if
+--   unknown
+[last_server_outcome] :: SimBindingDiagnosticEvent -> Maybe Text
+
+-- | True, if the SIM card was present in the device according to the check
+[is_sim_present] :: SimBindingDiagnosticEvent -> Maybe Bool
+
+-- | True, if the SIM card was changed according to the check
+[is_sim_changed] :: SimBindingDiagnosticEvent -> Maybe Bool
+
+-- | Information about the SIM card in the device; pass null if unknown.
+--   The field ios_token must be empty
+[sim_info] :: SimBindingDiagnosticEvent -> Maybe SimInfo
+defaultSimBindingDiagnosticEvent :: SimBindingDiagnosticEvent
+instance GHC.Show.Show TD.Data.SimBindingDiagnosticEvent.SimBindingDiagnosticEvent
+instance GHC.Classes.Eq TD.Data.SimBindingDiagnosticEvent.SimBindingDiagnosticEvent
+instance TD.Lib.Internal.ShortShow TD.Data.SimBindingDiagnosticEvent.SimBindingDiagnosticEvent
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.SimBindingDiagnosticEvent.SimBindingDiagnosticEvent
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.SimBindingDiagnosticEvent.SimBindingDiagnosticEvent
 
 module TD.Data.SettingsSection
 
@@ -5472,6 +5672,43 @@ instance GHC.Classes.Eq TD.Data.NotificationGroupType.NotificationGroupType
 instance TD.Lib.Internal.ShortShow TD.Data.NotificationGroupType.NotificationGroupType
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NotificationGroupType.NotificationGroupType
 
+module TD.Data.NewsfeedSettings
+data NewsfeedSettings
+
+-- | Contains settings of the newsfeed
+NewsfeedSettings :: Maybe Bool -> Maybe [Int] -> Maybe Bool -> Maybe Bool -> Maybe Text -> Maybe [Text] -> NewsfeedSettings
+
+-- | True, if messages from archived channels aren't included in the
+--   newsfeed returned by getNewsfeed
+[exclude_archived_chats] :: NewsfeedSettings -> Maybe Bool
+
+-- | Identifiers of chat folders, messages from channels of which are
+--   included in the newsfeed returned by getNewsfeed; if empty, then
+--   messages from all joined channels are included. Messages from channels
+--   hidden from chat lists are always included
+[chat_folder_ids] :: NewsfeedSettings -> Maybe [Int]
+
+-- | True, if the recommended newsfeed was selected by the user last time;
+--   otherwise, the newsfeed returned by getNewsfeed was selected
+[is_recommended_newsfeed_selected] :: NewsfeedSettings -> Maybe Bool
+
+-- | True, if messages in the newsfeed must be shown in an expanded view
+--   with larger media
+[use_expanded_view] :: NewsfeedSettings -> Maybe Bool
+
+-- | Language code of the language to which messages in the recommended
+--   newsfeed must be automatically translated; empty if the messages must
+--   not be translated automatically
+[recommended_newsfeed_translation_language_code] :: NewsfeedSettings -> Maybe Text
+
+-- | Language codes of languages, messages in which must not be translated
+--   automatically in the recommended newsfeed
+[recommended_newsfeed_do_not_translate_language_codes] :: NewsfeedSettings -> Maybe [Text]
+instance GHC.Show.Show TD.Data.NewsfeedSettings.NewsfeedSettings
+instance GHC.Classes.Eq TD.Data.NewsfeedSettings.NewsfeedSettings
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedSettings.NewsfeedSettings
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedSettings.NewsfeedSettings
+
 module TD.Data.NewsfeedRecommendation
 data NewsfeedRecommendation
 
@@ -5550,6 +5787,42 @@ instance GHC.Show.Show TD.Data.NewsfeedInterestCategories.NewsfeedInterestCatego
 instance GHC.Classes.Eq TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
 instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedInterestCategories.NewsfeedInterestCategories
+
+module TD.Data.NewsfeedHiddenChat
+data NewsfeedHiddenChat
+
+-- | Describes a channel chat hidden from the recommended newsfeed
+NewsfeedHiddenChat :: Maybe Int -> Maybe Int -> NewsfeedHiddenChat
+
+-- | Chat identifier of the channel
+[chat_id] :: NewsfeedHiddenChat -> Maybe Int
+
+-- | Point in time (Unix timestamp) when the chat was hidden
+[hide_date] :: NewsfeedHiddenChat -> Maybe Int
+instance GHC.Show.Show TD.Data.NewsfeedHiddenChat.NewsfeedHiddenChat
+instance GHC.Classes.Eq TD.Data.NewsfeedHiddenChat.NewsfeedHiddenChat
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedHiddenChat.NewsfeedHiddenChat
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedHiddenChat.NewsfeedHiddenChat
+
+module TD.Data.NewsfeedHiddenChats
+data NewsfeedHiddenChats
+
+-- | Contains a list of channel chats hidden from the recommended newsfeed
+NewsfeedHiddenChats :: Maybe Int -> Maybe [NewsfeedHiddenChat] -> Maybe Text -> NewsfeedHiddenChats
+
+-- | Approximate total number of chats found
+[total_count] :: NewsfeedHiddenChats -> Maybe Int
+
+-- | List of the hidden chats
+[chats] :: NewsfeedHiddenChats -> Maybe [NewsfeedHiddenChat]
+
+-- | The offset for the next request. If empty, then there are no more
+--   results
+[next_offset] :: NewsfeedHiddenChats -> Maybe Text
+instance GHC.Show.Show TD.Data.NewsfeedHiddenChats.NewsfeedHiddenChats
+instance GHC.Classes.Eq TD.Data.NewsfeedHiddenChats.NewsfeedHiddenChats
+instance TD.Lib.Internal.ShortShow TD.Data.NewsfeedHiddenChats.NewsfeedHiddenChats
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.NewsfeedHiddenChats.NewsfeedHiddenChats
 
 module TD.Data.NewChatPrivacySettings
 data NewChatPrivacySettings
@@ -6493,6 +6766,25 @@ instance GHC.Show.Show TD.Data.MessageImportInfo.MessageImportInfo
 instance GHC.Classes.Eq TD.Data.MessageImportInfo.MessageImportInfo
 instance TD.Lib.Internal.ShortShow TD.Data.MessageImportInfo.MessageImportInfo
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.MessageImportInfo.MessageImportInfo
+
+module TD.Data.MessageFullId
+data MessageFullId
+
+-- | Contains identifiers of a message and the chat to which the message
+--   belongs
+MessageFullId :: Maybe Int -> Maybe Int -> MessageFullId
+
+-- | Chat identifier
+[chat_id] :: MessageFullId -> Maybe Int
+
+-- | Message identifier
+[message_id] :: MessageFullId -> Maybe Int
+defaultMessageFullId :: MessageFullId
+instance GHC.Show.Show TD.Data.MessageFullId.MessageFullId
+instance GHC.Classes.Eq TD.Data.MessageFullId.MessageFullId
+instance TD.Lib.Internal.ShortShow TD.Data.MessageFullId.MessageFullId
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.MessageFullId.MessageFullId
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Data.MessageFullId.MessageFullId
 
 module TD.Data.MessageFileType
 
@@ -10142,9 +10434,6 @@ NewsfeedActionOpenMedia :: Maybe FileType -> NewsfeedAction
 --   fileTypeVideoNote, or fileTypeVoiceNote
 [file_type] :: NewsfeedAction -> Maybe FileType
 
--- | The chat was hidden in the newsfeed
-NewsfeedActionHideChat :: NewsfeedAction
-
 -- | The chat was opened from the newsfeed
 NewsfeedActionOpenChat :: NewsfeedAction
 
@@ -12034,7 +12323,7 @@ module TD.Data.SpeechRecognitionModels
 data SpeechRecognitionModels
 
 -- | Contains models for on-device speech recognition
-SpeechRecognitionModels :: Maybe [SpeechRecognitionModel] -> Maybe Document -> Maybe Document -> SpeechRecognitionModels
+SpeechRecognitionModels :: Maybe [SpeechRecognitionModel] -> Maybe Document -> Maybe Document -> Maybe Document -> SpeechRecognitionModels
 
 -- | The list of models for speech recognition
 [models] :: SpeechRecognitionModels -> Maybe [SpeechRecognitionModel]
@@ -12046,6 +12335,10 @@ SpeechRecognitionModels :: Maybe [SpeechRecognitionModel] -> Maybe Document -> M
 -- | The file with the model for voice activity detection; may be null if
 --   none
 [voice_activity_detection_model] :: SpeechRecognitionModels -> Maybe Document
+
+-- | The file with the model for splitting of recognized text into
+--   paragraphs; may be null if none
+[paragraph_splitting_model] :: SpeechRecognitionModels -> Maybe Document
 instance GHC.Show.Show TD.Data.SpeechRecognitionModels.SpeechRecognitionModels
 instance GHC.Classes.Eq TD.Data.SpeechRecognitionModels.SpeechRecognitionModels
 instance TD.Lib.Internal.ShortShow TD.Data.SpeechRecognitionModels.SpeechRecognitionModels
@@ -12292,7 +12585,7 @@ data EncryptedPassportElement
 
 -- | Contains information about an encrypted Telegram Passport element; for
 --   bots only
-EncryptedPassportElement :: Maybe PassportElementType -> Maybe ByteString -> Maybe DatedFile -> Maybe DatedFile -> Maybe DatedFile -> Maybe [DatedFile] -> Maybe [DatedFile] -> Maybe Text -> Maybe Text -> EncryptedPassportElement
+EncryptedPassportElement :: Maybe PassportElementType -> Maybe ByteString -> Maybe DatedFile -> Maybe DatedFile -> Maybe DatedFile -> Maybe [DatedFile] -> Maybe [DatedFile] -> Maybe Text -> Maybe ByteString -> EncryptedPassportElement
 
 -- | Type of Telegram Passport element
 [_type] :: EncryptedPassportElement -> Maybe PassportElementType
@@ -12321,7 +12614,7 @@ EncryptedPassportElement :: Maybe PassportElementType -> Maybe ByteString -> May
 [value] :: EncryptedPassportElement -> Maybe Text
 
 -- | Hash of the entire element
-[hash] :: EncryptedPassportElement -> Maybe Text
+[hash] :: EncryptedPassportElement -> Maybe ByteString
 instance GHC.Show.Show TD.Data.EncryptedPassportElement.EncryptedPassportElement
 instance GHC.Classes.Eq TD.Data.EncryptedPassportElement.EncryptedPassportElement
 instance TD.Lib.Internal.ShortShow TD.Data.EncryptedPassportElement.EncryptedPassportElement
@@ -14295,6 +14588,19 @@ instance GHC.Show.Show TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
 instance GHC.Classes.Eq TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
 instance TD.Lib.Internal.ShortShow TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
 instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.GiftAuctionAcquiredGifts.GiftAuctionAcquiredGifts
+
+module TD.Data.FormattedTexts
+data FormattedTexts
+
+-- | Contains a list of formatted texts
+FormattedTexts :: Maybe [FormattedText] -> FormattedTexts
+
+-- | List of formatted texts
+[texts] :: FormattedTexts -> Maybe [FormattedText]
+instance GHC.Show.Show TD.Data.FormattedTexts.FormattedTexts
+instance GHC.Classes.Eq TD.Data.FormattedTexts.FormattedTexts
+instance TD.Lib.Internal.ShortShow TD.Data.FormattedTexts.FormattedTexts
+instance Data.Aeson.Types.FromJSON.FromJSON TD.Data.FormattedTexts.FormattedTexts
 
 module TD.Data.FixedText
 data FixedText
@@ -26064,7 +26370,7 @@ StarTransactionTypeBotPaidMediaPurchase :: Maybe Int -> Maybe [PaidMedia] -> Sta
 
 -- | The transaction is a sale of paid media by the bot or a business
 --   account managed by the bot; relevant for bots only
-StarTransactionTypeBotPaidMediaSale :: Maybe Int -> Maybe [PaidMedia] -> Maybe Text -> Maybe AffiliateInfo -> StarTransactionType
+StarTransactionTypeBotPaidMediaSale :: Maybe Int -> Maybe [PaidMedia] -> Maybe ByteString -> Maybe AffiliateInfo -> StarTransactionType
 
 -- | Identifier of the user who gifted Telegram Stars; 0 if the user was
 --   anonymous
@@ -26074,7 +26380,7 @@ StarTransactionTypeBotPaidMediaSale :: Maybe Int -> Maybe [PaidMedia] -> Maybe T
 [media] :: StarTransactionType -> Maybe [PaidMedia]
 
 -- | Bot-provided payload
-[payload] :: StarTransactionType -> Maybe Text
+[payload] :: StarTransactionType -> Maybe ByteString
 
 -- | Information about the affiliate that received commission from the
 --   transaction; may be null if none
@@ -31607,14 +31913,16 @@ UpdateChatFolders :: Maybe [ChatFolderInfo] -> Maybe Int -> Maybe Bool -> Update
 [are_tags_enabled] :: Update -> Maybe Bool
 
 -- | The position of the last read message in the newsfeed has changed
-UpdateNewsfeedReadPosition :: Maybe Int -> Maybe NewsfeedPosition -> Update
-
--- | Identifier of the chat folder to which the newsfeed belongs; 0 for the
---   newsfeed of all joined channels
-[chat_folder_id] :: Update -> Maybe Int
+UpdateNewsfeedReadPosition :: Maybe NewsfeedPosition -> Update
 
 -- | The new position of the last read message
 [read_position] :: Update -> Maybe NewsfeedPosition
+
+-- | Settings of the newsfeed have changed
+UpdateNewsfeedSettings :: Maybe NewsfeedSettings -> Update
+
+-- | The new settings
+[settings] :: Update -> Maybe NewsfeedSettings
 
 -- | The number of online group members has changed. This update with a
 --   non-zero number of online group members is sent only for currently
@@ -32496,7 +32804,7 @@ UpdateProfileAccentColors :: Maybe [ProfileAccentColor] -> Maybe [Int] -> Update
 UpdateWebBrowserSettings :: Maybe WebBrowserSettings -> Update
 
 -- | New settings
-[settings] :: Update -> Maybe WebBrowserSettings
+[_settings] :: Update -> Maybe WebBrowserSettings
 
 -- | Some language pack strings have been updated
 UpdateLanguagePackStrings :: Maybe Text -> Maybe Text -> Maybe [LanguagePackString] -> Update
@@ -32594,6 +32902,12 @@ UpdateUnconfirmedSession :: Maybe UnconfirmedSession -> Maybe Int -> Update
 -- | The total number of unconfirmed sessions
 [unconfirmed_session_count] :: Update -> Maybe Int
 
+-- | The state of binding of the SIM card to a session has changed
+UpdateSimBindingState :: Maybe SimBindingState -> Update
+
+-- | The new state
+[__state] :: Update -> Maybe SimBindingState
+
 -- | The list of bots added to the attachment or side menu has changed
 UpdateAttachmentMenuBots :: Maybe [AttachmentMenuBot] -> Update
 
@@ -32670,7 +32984,7 @@ UpdateOwnedGramCount :: Maybe Int -> Update
 UpdateTonWalletState :: Maybe TonWalletState -> Update
 
 -- | The new state of the wallet
-[__state] :: Update -> Maybe TonWalletState
+[___state] :: Update -> Maybe TonWalletState
 
 -- | The information about gasless transfers has changed
 UpdateTonWalletGaslessTransfersInfo :: Maybe TonWalletGaslessTransfersInfo -> Update
@@ -32769,7 +33083,7 @@ UpdateStakeDiceState :: Maybe StakeDiceState -> Update
 -- | The new state. The state can be used only if it was received recently
 --   enough. Otherwise, a new state must be requested using
 --   getStakeDiceState
-[___state] :: Update -> Maybe StakeDiceState
+[____state] :: Update -> Maybe StakeDiceState
 
 -- | Some animated emoji message was clicked and a big animated sticker
 --   must be played if the message is visible on the screen.
@@ -32839,7 +33153,7 @@ UpdateAutosaveSettings :: Maybe AutosaveSettingsScope -> Maybe ScopeAutosaveSett
 
 -- | The new autosave settings; may be null if the settings are reset to
 --   the default
-[_settings] :: Update -> Maybe ScopeAutosaveSettings
+[__settings] :: Update -> Maybe ScopeAutosaveSettings
 
 -- | A business connection has changed; for bots only
 UpdateBusinessConnection :: Maybe BusinessConnection -> Update
@@ -33104,7 +33418,7 @@ UpdateNewBotProfileWidgetQuery :: Maybe Int -> Maybe Int -> Maybe WidgetQueryTyp
 
 -- | A new incoming shipping query; for bots only. Only for invoices with a
 --   flexible price
-UpdateNewShippingQuery :: Maybe Int -> Maybe Int -> Maybe Text -> Maybe Address -> Update
+UpdateNewShippingQuery :: Maybe Int -> Maybe Int -> Maybe ByteString -> Maybe Address -> Update
 
 -- | Unique query identifier
 [_id] :: Update -> Maybe Int
@@ -33113,7 +33427,7 @@ UpdateNewShippingQuery :: Maybe Int -> Maybe Int -> Maybe Text -> Maybe Address 
 [sender_user_id] :: Update -> Maybe Int
 
 -- | Invoice payload
-[invoice_payload] :: Update -> Maybe Text
+[invoice_payload] :: Update -> Maybe ByteString
 
 -- | User shipping address
 [shipping_address] :: Update -> Maybe Address
@@ -33135,7 +33449,7 @@ UpdateNewPreCheckoutQuery :: Maybe Int -> Maybe Int -> Maybe Text -> Maybe Int -
 [total_amount] :: Update -> Maybe Int
 
 -- | Invoice payload
-[_invoice_payload] :: Update -> Maybe ByteString
+[invoice_payload] :: Update -> Maybe ByteString
 
 -- | Identifier of a shipping option chosen by the user; may be empty if
 --   not applicable
@@ -33451,6 +33765,7 @@ File :: File -> GeneralResult
 FileDownloadedPrefixSize :: FileDownloadedPrefixSize -> GeneralResult
 FixedText :: FixedText -> GeneralResult
 FormattedText :: FormattedText -> GeneralResult
+FormattedTexts :: FormattedTexts -> GeneralResult
 ForumTopic :: ForumTopic -> GeneralResult
 ForumTopicInfo :: ForumTopicInfo -> GeneralResult
 ForumTopics :: ForumTopics -> GeneralResult
@@ -33524,6 +33839,7 @@ MessageViewers :: MessageViewers -> GeneralResult
 Messages :: Messages -> GeneralResult
 NetworkStatistics :: NetworkStatistics -> GeneralResult
 NewChatPrivacySettings :: NewChatPrivacySettings -> GeneralResult
+NewsfeedHiddenChats :: NewsfeedHiddenChats -> GeneralResult
 NewsfeedInterestCategories :: NewsfeedInterestCategories -> GeneralResult
 NewsfeedRecommendations :: NewsfeedRecommendations -> GeneralResult
 NewsfeedSponsoredMessages :: NewsfeedSponsoredMessages -> GeneralResult
@@ -36663,7 +36979,7 @@ data CreateRichMessageWithAi
 CreateRichMessageWithAi :: Maybe Text -> Maybe Text -> Maybe Bool -> CreateRichMessageWithAi
 
 -- | Prompt that will be used to create the message;
---   0-getOption("text_composition_style_prompt_length_max") characters
+--   1-getOption("text_composition_style_prompt_length_max") characters
 [prompt] :: CreateRichMessageWithAi -> Maybe Text
 
 -- | Pass a language code in which the text will be created
@@ -43439,18 +43755,13 @@ instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewChatPrivacySettings.GetNe
 module TD.Query.GetNewsfeed
 
 -- | Returns messages from the newsfeed in reverse chronological order. The
---   newsfeed contains messages from all channels joined by the current
---   user, including the channels hidden from chat lists, or only from the
---   channels in a chat folder. Can be used only if
---   getOption("is_newsfeed_available"). If
+--   newsfeed contains messages from the channels chosen in
+--   newsfeedSettings, including the channels hidden from chat lists. Can
+--   be used only if getOption("is_newsfeed_available"). If
 --   getOption("need_premium_for_newsfeed"), then the method can be used
 --   only by Telegram Premium users. Returns <a>Messages</a>
 data GetNewsfeed
-GetNewsfeed :: Maybe Int -> Maybe NewsfeedPosition -> Maybe Bool -> Maybe Int -> Maybe Int -> GetNewsfeed
-
--- | Identifier of the chat folder from whose channels messages must be
---   returned; pass 0 to get messages from all joined channels
-[chat_folder_id] :: GetNewsfeed -> Maybe Int
+GetNewsfeed :: Maybe NewsfeedPosition -> Maybe Bool -> Maybe Int -> Maybe Int -> GetNewsfeed
 
 -- | Position of the message starting from which messages must be returned;
 --   pass null to get results from the newest message. Ignored if
@@ -43477,6 +43788,30 @@ instance GHC.Show.Show TD.Query.GetNewsfeed.GetNewsfeed
 instance GHC.Classes.Eq TD.Query.GetNewsfeed.GetNewsfeed
 instance TD.Lib.Internal.ShortShow TD.Query.GetNewsfeed.GetNewsfeed
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewsfeed.GetNewsfeed
+
+module TD.Query.GetNewsfeedHiddenChats
+
+-- | Returns the list of channel chats hidden from the recommended newsfeed
+--   in reverse chronological order of their hiding. Returns
+--   <a>NewsfeedHiddenChats</a>
+data GetNewsfeedHiddenChats
+GetNewsfeedHiddenChats :: Maybe Text -> Maybe Text -> Maybe Int -> GetNewsfeedHiddenChats
+
+-- | Query to search for in titles and usernames of the chats; pass an
+--   empty string to return all hidden chats
+[query] :: GetNewsfeedHiddenChats -> Maybe Text
+
+-- | Offset of the first entry to return as received from the previous
+--   request; use empty string to get the first chunk of results
+[offset] :: GetNewsfeedHiddenChats -> Maybe Text
+
+-- | The maximum number of chats to be returned; up to 100
+[limit] :: GetNewsfeedHiddenChats -> Maybe Int
+defaultGetNewsfeedHiddenChats :: GetNewsfeedHiddenChats
+instance GHC.Show.Show TD.Query.GetNewsfeedHiddenChats.GetNewsfeedHiddenChats
+instance GHC.Classes.Eq TD.Query.GetNewsfeedHiddenChats.GetNewsfeedHiddenChats
+instance TD.Lib.Internal.ShortShow TD.Query.GetNewsfeedHiddenChats.GetNewsfeedHiddenChats
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.GetNewsfeedHiddenChats.GetNewsfeedHiddenChats
 
 module TD.Query.GetNewsfeedInterestCategories
 
@@ -44640,13 +44975,14 @@ module TD.Query.GetSpeechRecognitionModels
 
 -- | Returns the newest models for on-device speech recognition supported
 --   by the given version of the speech recognition library, including
---   models for speech language and voice activity detection. If the
---   request fails or no models are returned, then built-in models or
---   recognizeSpeech must be used instead. The method is supposed to be
---   called after an application update, before the first on-device speech
---   recognition, and from application settings. On-device speech
---   recognition can be used only if getOption("can_recognize_speech") is
---   true. Returns <a>SpeechRecognitionModels</a>
+--   models for speech language and voice activity detection and for
+--   splitting of recognized text into paragraphs. If the request fails or
+--   no models are returned, then built-in models or recognizeSpeech must
+--   be used instead. The method is supposed to be called after an
+--   application update, before the first on-device speech recognition, and
+--   from application settings. On-device speech recognition can be used
+--   only if getOption("can_recognize_speech") is true. Returns
+--   <a>SpeechRecognitionModels</a>
 data GetSpeechRecognitionModels
 GetSpeechRecognitionModels :: Maybe Int -> GetSpeechRecognitionModels
 
@@ -47574,15 +47910,10 @@ module TD.Query.ReadNewsfeed
 -- | Marks messages in the newsfeed as read up to the specified position.
 --   Returns <a>Ok</a>
 data ReadNewsfeed
-ReadNewsfeed :: Maybe Int -> Maybe NewsfeedPosition -> ReadNewsfeed
-
--- | Identifier of the chat folder whose newsfeed is read; pass 0 to read
---   the newsfeed of all joined channels
-[chat_folder_id] :: ReadNewsfeed -> Maybe Int
+ReadNewsfeed :: Maybe NewsfeedPosition -> ReadNewsfeed
 
 -- | Position of the last read message in the newsfeed
 [position] :: ReadNewsfeed -> Maybe NewsfeedPosition
-defaultReadNewsfeed :: ReadNewsfeed
 instance GHC.Show.Show TD.Query.ReadNewsfeed.ReadNewsfeed
 instance GHC.Classes.Eq TD.Query.ReadNewsfeed.ReadNewsfeed
 instance TD.Lib.Internal.ShortShow TD.Query.ReadNewsfeed.ReadNewsfeed
@@ -48733,6 +49064,20 @@ instance GHC.Show.Show TD.Query.ReportPhoneNumberCodeMissing.ReportPhoneNumberCo
 instance GHC.Classes.Eq TD.Query.ReportPhoneNumberCodeMissing.ReportPhoneNumberCodeMissing
 instance TD.Lib.Internal.ShortShow TD.Query.ReportPhoneNumberCodeMissing.ReportPhoneNumberCodeMissing
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReportPhoneNumberCodeMissing.ReportPhoneNumberCodeMissing
+
+module TD.Query.ReportSimBindingDiagnostics
+
+-- | Reports diagnostic events for SIM card binding; for official mobile
+--   applications only. Returns <a>Ok</a>
+data ReportSimBindingDiagnostics
+ReportSimBindingDiagnostics :: Maybe [SimBindingDiagnosticEvent] -> ReportSimBindingDiagnostics
+
+-- | The events to report in the order they happened; 1-20 events
+[events] :: ReportSimBindingDiagnostics -> Maybe [SimBindingDiagnosticEvent]
+instance GHC.Show.Show TD.Query.ReportSimBindingDiagnostics.ReportSimBindingDiagnostics
+instance GHC.Classes.Eq TD.Query.ReportSimBindingDiagnostics.ReportSimBindingDiagnostics
+instance TD.Lib.Internal.ShortShow TD.Query.ReportSimBindingDiagnostics.ReportSimBindingDiagnostics
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.ReportSimBindingDiagnostics.ReportSimBindingDiagnostics
 
 module TD.Query.ReportSponsoredChat
 
@@ -50746,8 +51091,8 @@ SendNewsfeedEvent :: Maybe Int -> Maybe Int -> Maybe NewsfeedAction -> Maybe Int
 -- | Identifier of the channel chat
 [chat_id] :: SendNewsfeedEvent -> Maybe Int
 
--- | Identifier of the message; pass 0 for newsfeedActionHideChat and
---   newsfeedActionOpenChat if the action isn't related to a message
+-- | Identifier of the message; pass 0 for newsfeedActionOpenChat if the
+--   action isn't related to a message
 [message_id] :: SendNewsfeedEvent -> Maybe Int
 
 -- | The action
@@ -53131,6 +53476,41 @@ instance GHC.Classes.Eq TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySett
 instance TD.Lib.Internal.ShortShow TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySettings
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewChatPrivacySettings.SetNewChatPrivacySettings
 
+module TD.Query.SetNewsfeedChatIsHidden
+
+-- | Changes whether a channel chat is hidden from the recommended
+--   newsfeed, including search results. The newsfeed returned by
+--   getNewsfeed isn't affected. Returns <a>Ok</a>
+data SetNewsfeedChatIsHidden
+SetNewsfeedChatIsHidden :: Maybe Int -> Maybe Bool -> SetNewsfeedChatIsHidden
+
+-- | Chat identifier of the channel
+[chat_id] :: SetNewsfeedChatIsHidden -> Maybe Int
+
+-- | Pass true to hide the chat; pass false to unhide the chat. Messages
+--   from an unhidden chat may not appear in the recommended newsfeed
+--   immediately. There can be up to 1000 hidden chats
+[is_hidden] :: SetNewsfeedChatIsHidden -> Maybe Bool
+defaultSetNewsfeedChatIsHidden :: SetNewsfeedChatIsHidden
+instance GHC.Show.Show TD.Query.SetNewsfeedChatIsHidden.SetNewsfeedChatIsHidden
+instance GHC.Classes.Eq TD.Query.SetNewsfeedChatIsHidden.SetNewsfeedChatIsHidden
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedChatIsHidden.SetNewsfeedChatIsHidden
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedChatIsHidden.SetNewsfeedChatIsHidden
+
+module TD.Query.SetNewsfeedExpandedView
+
+-- | Changes whether messages in the newsfeed are shown in an expanded view
+--   with larger media. Returns <a>Ok</a>
+data SetNewsfeedExpandedView
+SetNewsfeedExpandedView :: Maybe Bool -> SetNewsfeedExpandedView
+
+-- | Pass true to show messages in the expanded view
+[use_expanded_view] :: SetNewsfeedExpandedView -> Maybe Bool
+instance GHC.Show.Show TD.Query.SetNewsfeedExpandedView.SetNewsfeedExpandedView
+instance GHC.Classes.Eq TD.Query.SetNewsfeedExpandedView.SetNewsfeedExpandedView
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedExpandedView.SetNewsfeedExpandedView
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedExpandedView.SetNewsfeedExpandedView
+
 module TD.Query.SetNewsfeedInterestCategories
 
 -- | Changes the list of interest categories chosen by the current user,
@@ -53169,6 +53549,41 @@ instance GHC.Show.Show TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInt
 instance GHC.Classes.Eq TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
 instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedMessageInterest.SetNewsfeedMessageInterest
+
+module TD.Query.SetNewsfeedRecommendedTabSelected
+
+-- | Changes the newsfeed tab selected by the user. Must be called only if
+--   the user explicitly selected the tab. Returns <a>Ok</a>
+data SetNewsfeedRecommendedTabSelected
+SetNewsfeedRecommendedTabSelected :: Maybe Bool -> SetNewsfeedRecommendedTabSelected
+
+-- | Pass true if the recommended newsfeed was selected; pass false if the
+--   newsfeed returned by getNewsfeed was selected
+[is_selected] :: SetNewsfeedRecommendedTabSelected -> Maybe Bool
+instance GHC.Show.Show TD.Query.SetNewsfeedRecommendedTabSelected.SetNewsfeedRecommendedTabSelected
+instance GHC.Classes.Eq TD.Query.SetNewsfeedRecommendedTabSelected.SetNewsfeedRecommendedTabSelected
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedRecommendedTabSelected.SetNewsfeedRecommendedTabSelected
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedRecommendedTabSelected.SetNewsfeedRecommendedTabSelected
+
+module TD.Query.SetNewsfeedSources
+
+-- | Changes the channels, messages from which are returned by getNewsfeed.
+--   Returns <a>Ok</a>
+data SetNewsfeedSources
+SetNewsfeedSources :: Maybe Bool -> Maybe [Int] -> SetNewsfeedSources
+
+-- | Pass true to exclude messages from archived channels
+[exclude_archived_chats] :: SetNewsfeedSources -> Maybe Bool
+
+-- | Identifiers of chat folders, messages from channels of which must be
+--   returned; pass an empty list to return messages from all joined
+--   channels
+[chat_folder_ids] :: SetNewsfeedSources -> Maybe [Int]
+defaultSetNewsfeedSources :: SetNewsfeedSources
+instance GHC.Show.Show TD.Query.SetNewsfeedSources.SetNewsfeedSources
+instance GHC.Classes.Eq TD.Query.SetNewsfeedSources.SetNewsfeedSources
+instance TD.Lib.Internal.ShortShow TD.Query.SetNewsfeedSources.SetNewsfeedSources
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetNewsfeedSources.SetNewsfeedSources
 
 module TD.Query.SetOption
 
@@ -53510,6 +53925,26 @@ instance GHC.Show.Show TD.Query.SetReadDatePrivacySettings.SetReadDatePrivacySet
 instance GHC.Classes.Eq TD.Query.SetReadDatePrivacySettings.SetReadDatePrivacySettings
 instance TD.Lib.Internal.ShortShow TD.Query.SetReadDatePrivacySettings.SetReadDatePrivacySettings
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetReadDatePrivacySettings.SetReadDatePrivacySettings
+
+module TD.Query.SetRecommendedNewsfeedTranslationSettings
+
+-- | Changes settings of automatic translation of messages in the
+--   recommended newsfeed. Returns <a>Ok</a>
+data SetRecommendedNewsfeedTranslationSettings
+SetRecommendedNewsfeedTranslationSettings :: Maybe Text -> Maybe [Text] -> SetRecommendedNewsfeedTranslationSettings
+
+-- | Language code of the language to which messages must be translated
+--   automatically; pass an empty string to disable automatic translation
+[language_code] :: SetRecommendedNewsfeedTranslationSettings -> Maybe Text
+
+-- | Language codes of languages, messages in which must not be translated
+--   automatically; replaces the previous list
+[do_not_translate_language_codes] :: SetRecommendedNewsfeedTranslationSettings -> Maybe [Text]
+defaultSetRecommendedNewsfeedTranslationSettings :: SetRecommendedNewsfeedTranslationSettings
+instance GHC.Show.Show TD.Query.SetRecommendedNewsfeedTranslationSettings.SetRecommendedNewsfeedTranslationSettings
+instance GHC.Classes.Eq TD.Query.SetRecommendedNewsfeedTranslationSettings.SetRecommendedNewsfeedTranslationSettings
+instance TD.Lib.Internal.ShortShow TD.Query.SetRecommendedNewsfeedTranslationSettings.SetRecommendedNewsfeedTranslationSettings
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.SetRecommendedNewsfeedTranslationSettings.SetRecommendedNewsfeedTranslationSettings
 
 module TD.Query.SetRecoveryEmailAddress
 
@@ -55722,6 +56157,29 @@ instance GHC.Show.Show TD.Query.TranslateMessageText.TranslateMessageText
 instance GHC.Classes.Eq TD.Query.TranslateMessageText.TranslateMessageText
 instance TD.Lib.Internal.ShortShow TD.Query.TranslateMessageText.TranslateMessageText
 instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.TranslateMessageText.TranslateMessageText
+
+module TD.Query.TranslateNewsfeedMessages
+
+-- | Extracts texts or captions of the given messages from channel chats
+--   and translates them to the given language. Returns translated texts in
+--   the same order; an empty text is returned for unavailable messages and
+--   messages without text. Use the method to translate messages from the
+--   recommended newsfeed. Returns <a>FormattedTexts</a>
+data TranslateNewsfeedMessages
+TranslateNewsfeedMessages :: Maybe [MessageFullId] -> Maybe Text -> TranslateNewsfeedMessages
+
+-- | Identifiers of the messages to translate; up to 20 messages with up to
+--   32000 characters in total. The messages can belong to different chats
+[message_full_ids] :: TranslateNewsfeedMessages -> Maybe [MessageFullId]
+
+-- | Language code of the language to which the messages are translated.
+--   See translateText.to_language_code for the list of supported values
+[to_language_code] :: TranslateNewsfeedMessages -> Maybe Text
+defaultTranslateNewsfeedMessages :: TranslateNewsfeedMessages
+instance GHC.Show.Show TD.Query.TranslateNewsfeedMessages.TranslateNewsfeedMessages
+instance GHC.Classes.Eq TD.Query.TranslateNewsfeedMessages.TranslateNewsfeedMessages
+instance TD.Lib.Internal.ShortShow TD.Query.TranslateNewsfeedMessages.TranslateNewsfeedMessages
+instance Data.Aeson.Types.ToJSON.ToJSON TD.Query.TranslateNewsfeedMessages.TranslateNewsfeedMessages
 
 module TD.Query.TranslateRichMessage
 
